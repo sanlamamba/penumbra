@@ -12,7 +12,7 @@ Settled on 2026-11-29. Change one only on purpose, and update this list when you
 | 2 | Public repo under the author's GitHub account, MIT licence. | It's a theme for others to use. |
 | 3 | One repo, files grouped by tool in `themes/<port>/`, generated and committed. | Visitors look for their tool's name (Tokyo Night's layout); one repo is manageable alone, unlike one repo per tool (Catppuccin, Dracula). |
 | 4 | Every port generated from `palettes/*.toml`; no generated file is edited by hand; CI fails on stale output. | One colour change updates every tool. |
-| 5 | Each palette file has a `name`, an `appearance` (dark or light) and three layers: colours (only place with hex), roles (`ui.*`, `syntax.*`, `diff.*`, `status.*`, `ansi.*`), styles. Ports use roles only. | One meaning per colour, enforced by the tooling. |
+| 5 | Each palette file has a `name`, an `appearance` (dark or light) and three layers: colours (only place with hex), roles (`ui.*`, `syntax.*`, `diff.*`, `status.*`, `terminal.ansi`), styles. Ports use roles only. | One meaning per colour, enforced by the tooling. |
 | 6 | The palette loader enforces the contrast, ΔE and ANSI rules. | The theme's promises stay true. |
 | 7 | **Every port has its own version**, tag (`<port>-vX.Y.Z`), changelog and release. The palette itself is not versioned. | Each port grows on its own. |
 | 8 | **The first release is VS Code only.** iTerm2, bat and zsh-syntax-highlighting come next, then the rest, one at a time. | Ship one port well before widening. |

@@ -1,5 +1,8 @@
 # Phase 1 plan: repo, palette and the VS Code theme
 
+> **Done** 2026-11-29: released as `vscode-v0.1.0` (`slamamba.penumbra-theme`). Kept as the record
+> of how Phase 1 was built; names changed during it (see TODO.md decision 1).
+
 Build plan for the agent implementing Phase 1 of [TODO.md](../../TODO.md). Read TODO.md (the
 decisions table) and every file in [docs/](..) first; they are settled and not to be re-asked.
 Follow the author's global working agreement (test-first, minimal code, no suppressions, no

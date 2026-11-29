@@ -14,7 +14,7 @@ ports.toml                each port's version (arrives with the first port other
 changelogs/<port>.md      one changelog per port (VS Code's is vscode/CHANGELOG.md, which the
                           Marketplace shows)
 templates/<tool>/         generator sources, same folder names as themes/
-src/penumbra/     the generator
+src/penumbra/             the generator
 tests/
 pyproject.toml justfile .github/
 ```

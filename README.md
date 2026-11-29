@@ -5,8 +5,8 @@ meaning everywhere: sky blue is a function in your editor, your diff, your shell
 
 ![Penumbra in VS Code](assets/vscode-python.png)
 
-> **Status:** in development, no release yet. The ports below are being moved here from the
-> author's dotfiles; see [TODO.md](TODO.md).
+> **Status:** VS Code is released; the other ports are being moved here from the author's
+> dotfiles, one at a time (see [TODO.md](TODO.md)).
 
 Not related to [Penumbra](https://github.com/nealmckee/penumbra) by Neal McKee.
 
@@ -17,7 +17,7 @@ Pick your tool, open its folder, follow its README. Every file in `themes/` is g
 
 | Tool | Folder |
 |---|---|
-| VS Code | [`vscode/`](vscode/) (install from the Marketplace or Open VSX) |
+| VS Code | [`vscode/`](vscode/): install **Penumbra Theme** from the [Marketplace](https://marketplace.visualstudio.com/items?itemName=slamamba.penumbra-theme) or [Open VSX](https://open-vsx.org/extension/slamamba/penumbra-theme) |
 
 Coming next, one at a time: iTerm2, bat (also Codex, Sublime Text), zsh-syntax-highlighting,
 Windows Terminal, Terminal.app, Ghostty, kitty, WezTerm, Alacritty, delta, Vim, btop, eza, fzf,
@@ -27,9 +27,9 @@ Italics need a font that has them (JetBrains Mono, Cascadia Code, Fira Code iScr
 
 ## Releases
 
-Every port has its own version. A tag such as `bat-v0.2.0` publishes a zip of that port's folder
-with its sha256 on the [Releases](../../releases) page. Changes are listed per port in
-[`changelogs/`](changelogs/).
+Every port has its own version and its own release on the [Releases](../../releases) page, tagged
+`<port>-vX.Y.Z` (such as `vscode-v0.1.0`). VS Code's changes are in
+[`vscode/CHANGELOG.md`](vscode/CHANGELOG.md).
 
 ## Palette
 
@@ -41,12 +41,12 @@ with its sha256 on the [Releases](../../releases) page. Changes are listed per p
 | shadowband | `#31313F` | ANSI black |
 | limb | `#363645` | borders |
 | antumbra | `#3B3B4F` | selection |
-| dust | `#616270` | punctuation, invisibles |
+| dust | `#616270` | invisibles |
 | haze | `#838595` | muted text, line numbers |
 | earthshine | `#918CB8` | comments |
 | corona | `#C1C3D0` | text |
 | photosphere | `#E3E4EC` | bright text, cursor |
-| chromosphere | `#F37574` | variables, deleted, errors |
+| chromosphere | `#F37574` | parameters, properties, keys, deleted, errors |
 | horizon | `#F09C5B` | numbers, constants, conflicts |
 | gold | `#EACB72` | types, modified |
 | aurora | `#8CCB6A` | strings, added |
