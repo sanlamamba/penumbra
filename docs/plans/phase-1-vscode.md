@@ -7,7 +7,7 @@ commits without asking).
 
 ## Goal
 
-A VS Code colour theme generated from `palette.toml`, previewable in VS Code locally, with
+A VS Code colour theme generated from `palettes/*.toml`, previewable in VS Code locally, with
 `just check` green; then a packaged `.vsix` checked locally, and a manually run release workflow
 ready for Phase 2. Version 0.1.0. Nothing is committed, pushed or published.
 
@@ -135,7 +135,7 @@ Why the roles look like this:
 - Roles are the README's meanings, and only the ones the VS Code port uses. Add a role when a
   port needs it, never ahead.
 - There is no `syntax.punctuation`: dust is 2.9:1 on the background and would break the 6:1
-  rule. Punctuation and whitespace use `ui.invisible`.
+  rule. Whitespace uses `ui.invisible`; punctuation stays in `ui.text`.
 - `status.warning` is gold, as in the current overrides (`editorWarning.foreground`).
 - The ANSI order is the one in `penumbra.py`.
 
@@ -302,7 +302,7 @@ Tests (`tests/test_vscode.py`, using the real palette through `parse_palette`):
 
 `src/penumbra_eclipse/generate.py`:
 
-- `outputs(root: Path) -> dict[Path, bytes]`: parses `root / "palette.toml"` and returns the
+- `outputs(root: Path) -> dict[Path, bytes]`: parses every `root / "palettes" / "*.toml"` and returns the
   relative path → content of every generated file. In Phase 1:
   - `vscode/themes/penumbra-eclipse-color-theme.json` (`json.dumps(..., indent=2)` plus a newline);
   - `vscode/icon.png` (below).
@@ -311,8 +311,9 @@ Tests (`tests/test_vscode.py`, using the real palette through `parse_palette`):
 - `main()` (argparse, no options) writes the files and prints each written path. `just generate`
   runs `uv run python -m penumbra_eclipse.generate`.
 
-The icon is a 256×256 RGBA PNG (the manifest asks for at least 128×128, 256×256 for Retina
-screens) drawn with the standard library (`zlib`, `struct`). It's generated because its colours
+The icon (`icon.py`, `icon_png(palette) -> bytes`, drawn from `penumbra-eclipse.toml`) is a
+256×256 RGBA PNG (the manifest asks for at least 128×128, 256×256 for Retina screens) drawn with
+the standard library (`zlib`, `struct`). It's generated because its colours
 come from the palette. Geometry, centred at (128, 128), with r the distance from the centre:
 
 1. Fill: `ui.panel`, opaque, square corners. The Marketplace rounds them.
@@ -328,7 +329,7 @@ is byte-for-byte deterministic.
 
 Tests (`tests/test_generate.py`):
 
-- `stale_outputs` on a `tmp_path` copy of `palette.toml` with nothing written lists every output;
+- `stale_outputs` on a `tmp_path` copy of `palettes/` with nothing written lists every output;
 - after `write_outputs(tmp_path)` it returns `[]`;
 - after changing one byte of the theme file it lists exactly that file;
 - the committed outputs are current: `stale_outputs(REPO_ROOT) == []`. This is the CI stale
@@ -434,7 +435,7 @@ other port, Jinja2, `ports.toml`, and any change to the dotfiles.
 
 ## Considered, not added
 
-- Structural validation of `palette.toml`: it's a repo-owned file.
+- Structural validation of the palette files: it's a repo-owned file.
 - Merge-conflict colours (`merge.*`).
 - `galleryBanner` in `package.json`: it would be a hex value outside the palette.
 - Sharing the token rules with the future bat/tmTheme port: move them to a shared module when

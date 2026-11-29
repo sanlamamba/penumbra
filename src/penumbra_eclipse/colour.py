@@ -14,12 +14,17 @@ def delta_e(first: str, second: str) -> float:
     return 100 * math.dist(_oklab(first), _oklab(second))
 
 
+def rgb(hex_value: str) -> tuple[int, int, int]:
+    return int(hex_value[1:3], 16), int(hex_value[3:5], 16), int(hex_value[5:7], 16)
+
+
 def _linear_rgb(hex_value: str) -> tuple[float, float, float]:
-    def linear(offset: int) -> float:
-        channel = int(hex_value[offset : offset + 2], 16) / 255
+    def linear(channel_byte: int) -> float:
+        channel = channel_byte / 255
         return channel / 12.92 if channel <= 0.04045 else ((channel + 0.055) / 1.055) ** 2.4
 
-    return linear(1), linear(3), linear(5)
+    red, green, blue = rgb(hex_value)
+    return linear(red), linear(green), linear(blue)
 
 
 def _luminance(hex_value: str) -> float:

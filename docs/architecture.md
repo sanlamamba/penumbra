@@ -6,12 +6,13 @@
 README.md                 screenshot and the tool → folder table
 LICENSE
 themes/<tool>/            what people download: generated, committed, never edited by hand
-vscode/                   the VS Code extension; themes/*.json inside it are generated
+vscode/                   the VS Code extension; themes/*.json and icon.png inside it are generated
 assets/                   screenshots used by the READMEs
 
 palettes/<slug>.toml      one per theme variant: colours → roles → styles, the source of truth
-ports.toml                each port's version
-changelogs/<port>.md      one changelog per port
+ports.toml                each port's version (arrives with the first port other than VS Code)
+changelogs/<port>.md      one changelog per port (VS Code's is vscode/CHANGELOG.md, which the
+                          Marketplace shows)
 templates/<tool>/         generator sources, same folder names as themes/
 src/penumbra_eclipse/     the generator
 tests/
@@ -39,6 +40,8 @@ their tool's name, so `themes/` is flat by tool. Each port is versioned and rele
   its name, appearance and roles. A palette that breaks a rule generates nothing.
 - `legibility.py` holds the WCAG contrast and ΔE rules, the same for every variant;
   `colour.py` the colour science they use (WCAG 2 contrast ratio, OKLab distance).
+- `vscode.py` builds the VS Code colour theme from a palette's roles; `icon.py` draws the
+  extension icon from the main palette.
 - `formats/` holds code for formats a text template can't express: the tmTheme and iTerm2 plists
   and the binary-archived Terminal.app profile.
 - `generate.py` renders, for every palette file, every `templates/<tool>/` (Jinja2) or `formats/`
@@ -46,18 +49,20 @@ their tool's name, so `themes/` is flat by tool. Each port is versioned and rele
 
 Templates see roles only, never colour names or hex values; a test enforces it.
 
-`just generate` rewrites every output. `just check` regenerates into a temporary folder and fails
-if anything differs from what is committed, then runs ruff, mypy, basedpyright and pytest.
+`just generate` rewrites every output. `just check` runs ruff, mypy, basedpyright and pytest; one
+test regenerates everything in memory and fails if a committed output differs.
 
 ## Dependencies
 
 Nothing Python ships: releases contain only theme files and the VS Code extension.
 
-- `build` group: Jinja2, for the generator.
-- `dev` group: pytest, ruff, mypy, basedpyright.
-- Only the release workflow uses `vsce` and `ovsx`, to package and publish the extension.
+- `build` group: Jinja2, for the generator (arrives with the first text template).
+- `dev` group: the test, lint and type-check tools (pytest with pytest-bdd, ruff, mypy,
+  basedpyright, mutmut).
+- `vsce` and `ovsx` package and publish the extension.
 
 ## CI
 
 - Pushes and pull requests: `just check`.
-- A `<port>-vX.Y.Z` tag: the release workflow in [releasing.md](releasing.md).
+- A release is started by hand and creates its own `<port>-vX.Y.Z` tag; see
+  [releasing.md](releasing.md).

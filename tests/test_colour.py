@@ -1,6 +1,12 @@
 import pytest
 
-from penumbra_eclipse.colour import contrast_ratio, delta_e
+from penumbra_eclipse.colour import contrast_ratio, delta_e, rgb
+
+
+def test_reads_hex_as_red_green_blue_channels() -> None:
+    channels = rgb("#80ACF8")
+
+    assert channels == (128, 172, 248)
 
 
 def test_contrast_of_black_on_white_is_21_to_1() -> None:

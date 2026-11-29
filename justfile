@@ -16,7 +16,7 @@ check: && test
 test *args:
     uv run pytest --cov {{ args }}
 
-# Rewrite every generated file from palette.toml.
+# Rewrite every generated file from palettes/.
 generate:
     uv run python -m penumbra_eclipse.generate
 

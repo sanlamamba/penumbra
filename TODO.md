@@ -19,7 +19,7 @@ Settled on 2026-11-29. Change one only on purpose, and update this list when you
 | 9 | VS Code ships as an extension on the Marketplace and Open VSX. | How VS Code users install themes. |
 | 10 | Configs that hold users' own settings (lazygit, lazydocker, Powerlevel10k) ship as snippets, not whole files. | Users paste the colours into their config. |
 | 11 | Python generator with uv; test and lint tools in a `dev` group; build-only tools (Jinja2, once a text template needs it) in a `build` group; no Python ships. | Keep what users download free of build tooling. |
-| 12 | CI on pushes only checks; a `<port>-vX.Y.Z` tag releases that port. | Nothing publishes by accident. |
+| 12 | CI on pushes only checks; a release workflow, started by hand, tags and releases a port (changed on purpose 2026-11-29; was: pushing a tag releases). | Nothing publishes by accident; releases are rare. |
 | 13 | The dotfiles install pinned releases checked by sha256 (or the extension, for VS Code), not a git submodule. | The dotfiles test exactly what users get. |
 | 14 | The website comes after the first releases. | Ship the theme first. |
 | 15 | Each theme variant is its own self-contained palette file, `palettes/<slug>.toml`, with the same roles (Penumbra Eclipse is `penumbra-eclipse`; a light one would be **Penumbra Eclipse Light**, `penumbra-eclipse-light`). Every port writes one file per variant; one VS Code extension ships them all. Added 2026-11-29. | New variants without code changes; one install, picked in the theme picker. |
@@ -34,28 +34,26 @@ Settled on 2026-11-29. Change one only on purpose, and update this list when you
 
 Build plan: [docs/plans/phase-1-vscode.md](docs/plans/phase-1-vscode.md).
 
-- [ ] `git init`; start `pyproject.toml`, `justfile`, CI and pre-commit config from the dotfiles'
+- [x] `git init`; start `pyproject.toml`, `justfile`, CI and pre-commit config from the dotfiles'
       `templates/python`.
-- [ ] `LICENSE` (MIT).
-- [ ] `palette.toml`: colours, roles, styles (settle the role list in [docs/palette.md](docs/palette.md)).
-- [ ] Tests first, then `palette.py`: palette rules (missing role, unknown colour, contrast, ΔE,
+- [x] `LICENSE` (MIT).
+- [x] `palettes/penumbra-eclipse.toml`: colours, roles, styles (role list settled in [docs/palette.md](docs/palette.md)).
+- [x] Tests first, then `palette.py`: palette rules (missing role, unknown colour, contrast, ΔE,
       ANSI count).
-- [ ] Tests first, then the VS Code generator: workbench colours from `ui.*`, `diff.*`,
+- [x] Tests first, then the VS Code generator: workbench colours from `ui.*`, `diff.*`,
       `status.*` and `ansi.*`; TextMate token rules and semantic token colours from `syntax.*`.
       Start from the colour overrides in the dotfiles' VS Code settings.
-- [ ] `vscode/`: `package.json`, README, `CHANGELOG.md`, icon.
-- [ ] `just generate`, and a stale-output check in `just check`.
+- [x] `vscode/`: `package.json`, README, `CHANGELOG.md`, icon.
+- [x] `just generate`, and a stale-output check in `just check`.
 - [ ] Preview it in VS Code locally, with screenshots in `assets/`.
-- [ ] CI runs `just check` on pushes and pull requests.
+- [x] CI runs `just check` on pushes and pull requests.
 
 ## Phase 2: first release
 
-- [ ] Author: create the Marketplace publisher and Open VSX account; add the `VSCE_PAT` and
-      `OVSX_PAT` repository secrets.
+- [ ] Author: the one-time store setup in [docs/releasing.md](docs/releasing.md) (Marketplace
+      publisher and Trusted Publishing policy; Eclipse account, Open VSX agreement and namespace).
 - [ ] Author: create the public GitHub repo and push.
-- [ ] Release workflow for `vscode-vX.Y.Z` tags: package the `.vsix`, attach it to a GitHub
-      release with the changelog section, publish to both stores.
-- [ ] Release the first VS Code version.
+- [ ] Release the first VS Code version with the release workflow (Phase 1, step 10).
 
 ## Phase 3: dotfiles switch-over for VS Code
 

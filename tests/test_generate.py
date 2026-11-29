@@ -1,0 +1,83 @@
+import json
+import shutil
+import struct
+from pathlib import Path
+
+import pytest
+
+from penumbra_eclipse.generate import outputs, stale_outputs, write_outputs
+from penumbra_eclipse.palette import parse_palette
+
+REPO_ROOT = Path(__file__).parents[1]
+THEME = Path("vscode/themes/penumbra-eclipse-color-theme.json")
+ICON = Path("vscode/icon.png")
+
+
+@pytest.fixture
+def project(tmp_path: Path) -> Path:
+    (tmp_path / "palettes").mkdir()
+    shutil.copy(REPO_ROOT / "palettes" / "penumbra-eclipse.toml", tmp_path / "palettes")
+    return tmp_path
+
+
+def test_lists_every_output_as_stale_before_generating(project: Path) -> None:
+    stale = stale_outputs(project)
+
+    assert sorted(stale) == [ICON, THEME]
+
+
+def test_lists_nothing_as_stale_after_generating(project: Path) -> None:
+    write_outputs(project)
+
+    assert stale_outputs(project) == []
+
+
+def test_lists_a_changed_output_as_stale(project: Path) -> None:
+    write_outputs(project)
+    theme = project / THEME
+    theme.write_bytes(theme.read_bytes().replace(b"#1D1D26", b"#1D1D27", 1))
+
+    stale = stale_outputs(project)
+
+    assert stale == [THEME]
+
+
+def test_generates_a_vscode_theme_per_palette_file(project: Path) -> None:
+    light = (project / "palettes" / "penumbra-eclipse.toml").read_text(encoding="utf-8")
+    (project / "palettes" / "penumbra-eclipse-light.toml").write_text(
+        light.replace('appearance = "dark"', 'appearance = "light"', 1), encoding="utf-8"
+    )
+
+    generated = outputs(project)
+
+    assert Path("vscode/themes/penumbra-eclipse-light-color-theme.json") in generated
+
+
+def test_committed_outputs_are_current() -> None:
+    stale = stale_outputs(REPO_ROOT)
+
+    assert stale == []
+
+
+def test_icon_is_a_256_by_256_png(project: Path) -> None:
+    icon = outputs(project)[ICON]
+
+    assert (icon[:8], struct.unpack(">II", icon[16:24])) == (b"\x89PNG\r\n\x1a\n", (256, 256))
+
+
+def test_extension_lists_one_theme_per_palette_file() -> None:
+    palettes = {
+        path.stem: parse_palette(path.read_text(encoding="utf-8"))
+        for path in sorted((REPO_ROOT / "palettes").glob("*.toml"))
+    }
+
+    manifest = json.loads((REPO_ROOT / "vscode" / "package.json").read_text(encoding="utf-8"))
+
+    assert manifest["contributes"]["themes"] == [
+        {
+            "label": palette.name,
+            "uiTheme": {"dark": "vs-dark", "light": "vs"}[palette.appearance],
+            "path": f"./themes/{slug}-color-theme.json",
+        }
+        for slug, palette in palettes.items()
+    ]
