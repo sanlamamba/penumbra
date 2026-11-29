@@ -3,6 +3,8 @@
 A dark theme for reading code, named for the light at an eclipse's edge. Every colour has one
 meaning everywhere: sky blue is a function in your editor, your diff, your shell and your git log.
 
+![Penumbra in VS Code](assets/vscode-python.png)
+
 > **Status:** in development, no release yet. The ports below are being moved here from the
 > author's dotfiles; see [TODO.md](TODO.md).
 
