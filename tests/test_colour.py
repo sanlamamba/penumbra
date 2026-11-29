@@ -1,0 +1,27 @@
+import pytest
+
+from penumbra_eclipse.colour import contrast_ratio, delta_e
+
+
+def test_contrast_of_black_on_white_is_21_to_1() -> None:
+    ratio = contrast_ratio("#000000", "#FFFFFF")
+
+    assert ratio == pytest.approx(21)
+
+
+def test_contrast_of_near_black_on_white_is_19_8_to_1() -> None:
+    ratio = contrast_ratio("#0A0A0A", "#FFFFFF")
+
+    assert ratio == pytest.approx(19.80, abs=0.005)
+
+
+def test_contrast_is_the_same_for_dark_text_on_a_light_background() -> None:
+    light_on_dark = contrast_ratio("#C1C3D0", "#1D1D26")
+
+    assert contrast_ratio("#1D1D26", "#C1C3D0") == light_on_dark
+
+
+def test_delta_e_from_black_to_white_is_100() -> None:
+    distance = delta_e("#000000", "#FFFFFF")
+
+    assert distance == pytest.approx(100, abs=0.01)

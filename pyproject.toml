@@ -1,0 +1,73 @@
+[project]
+name = "penumbra-eclipse"
+version = "0.1.0"
+description = "Generates every Penumbra Eclipse theme variant for every supported tool."
+requires-python = ">=3.14,<3.15"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "basedpyright==1.40.2",
+    "mypy==2.4.1",
+    "mutmut==3.8.1",
+    "pytest==9.2.0",
+    "pytest-bdd==9.0.1",
+    "pytest-cov==7.1.0",
+    "pytest-randomly==5.1.0",
+    # Keep equal to the ruff-pre-commit rev in .pre-commit-config.yaml.
+    "ruff==0.17.6",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+# Explicit list: ruff 0.17 dropped several DTZ rules from its defaults.
+select = [
+    "E", "W", "F", "I", "UP", "B", "SIM", "C4", "RUF", "PT", "PD", "DTZ", "TID", "ICN",
+    "ANN", "S", "N", "PERF", "TRY", "EM", "LOG", "G", "T20", "BLE", "ERA", "ARG", "FBT",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"unittest.mock.Mock".msg = "Use create_autospec(Thing, spec_set=True)"
+"unittest.mock.MagicMock".msg = "Use create_autospec(Thing, spec_set=True)"
+
+[tool.mypy]
+strict = true
+# Editors check one file at a time; without it, `import penumbra_eclipse` in tests is import-untyped.
+mypy_path = "$MYPY_CONFIG_FILE_DIR/src"
+
+# Only what mypy misses: always-true/false checks and the code they make unreachable.
+[tool.basedpyright]
+typeCheckingMode = "off"
+reportUnnecessaryComparison = "error"
+reportUnnecessaryIsInstance = "error"
+reportUnnecessaryContains = "error"
+reportUnreachable = "error"
+
+[tool.pytest.ini_options]
+addopts = ["--strict-markers", "--strict-config", "-ra"]
+testpaths = ["tests"]
+xfail_strict = true
+filterwarnings = ["error"]
+
+[tool.mutmut]
+source_paths = ["src/"]
+pytest_add_cli_args_test_selection = ["tests/"]
+mutate_only_covered_lines = true
+# The tests read the real palette files.
+also_copy = ["palettes/"]
+
+[tool.coverage.run]
+branch = true
+source_pkgs = ["penumbra_eclipse"]
+
+[tool.coverage.report]
+show_missing = true

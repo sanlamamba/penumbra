@@ -1,0 +1,90 @@
+# TODO
+
+The plan for turning the theme in the author's dotfiles into this repo. Tick items as they land.
+
+## Decisions
+
+Settled on 2026-11-29. Change one only on purpose, and update this list when you do.
+
+| # | Decision | Why |
+|---|---|---|
+| 1 | Name **Penumbra Eclipse**, slug `penumbra-eclipse` everywhere (repo, files, extension ID). | "Penumbra" is already an established theme (nealmckee/penumbra). |
+| 2 | Public repo under the author's GitHub account, MIT licence. | It's a theme for others to use. |
+| 3 | One repo, files grouped by tool in `themes/<port>/`, generated and committed. | Visitors look for their tool's name (Tokyo Night's layout); one repo is manageable alone, unlike one repo per tool (Catppuccin, Dracula). |
+| 4 | Every port generated from `palettes/*.toml`; no generated file is edited by hand; CI fails on stale output. | One colour change updates every tool. |
+| 5 | Each palette file has a `name`, an `appearance` (dark or light) and three layers: colours (only place with hex), roles (`ui.*`, `syntax.*`, `diff.*`, `status.*`, `ansi.*`), styles. Ports use roles only. | One meaning per colour, enforced by the tooling. |
+| 6 | The palette loader enforces the contrast, ΔE and ANSI rules. | The theme's promises stay true. |
+| 7 | **Every port has its own version**, tag (`<port>-vX.Y.Z`), changelog and release. The palette itself is not versioned. | Each port grows on its own. |
+| 8 | **The first release is VS Code only.** iTerm2, bat and zsh-syntax-highlighting come next, then the rest, one at a time. | Ship one port well before widening. |
+| 9 | VS Code ships as an extension on the Marketplace and Open VSX. | How VS Code users install themes. |
+| 10 | Configs that hold users' own settings (lazygit, lazydocker, Powerlevel10k) ship as snippets, not whole files. | Users paste the colours into their config. |
+| 11 | Python generator with uv; test and lint tools in a `dev` group; build-only tools (Jinja2, once a text template needs it) in a `build` group; no Python ships. | Keep what users download free of build tooling. |
+| 12 | CI on pushes only checks; a `<port>-vX.Y.Z` tag releases that port. | Nothing publishes by accident. |
+| 13 | The dotfiles install pinned releases checked by sha256 (or the extension, for VS Code), not a git submodule. | The dotfiles test exactly what users get. |
+| 14 | The website comes after the first releases. | Ship the theme first. |
+| 15 | Each theme variant is its own self-contained palette file, `palettes/<slug>.toml`, with the same roles (Penumbra Eclipse is `penumbra-eclipse`; a light one would be **Penumbra Eclipse Light**, `penumbra-eclipse-light`). Every port writes one file per variant; one VS Code extension ships them all. Added 2026-11-29. | New variants without code changes; one install, picked in the theme picker. |
+
+## Phase 0: dotfiles
+
+- [ ] Regenerate the dotfiles' stale `Penumbra.tmTheme` (bat and Codex copies) and
+      `Penumbra.itermcolors` after the latest `scripts/penumbra.py` edits.
+- [ ] Commit the Nord → Penumbra switch, without the VS Code work or the `.gitignore` change.
+
+## Phase 1: repo, palette and the VS Code theme
+
+Build plan: [docs/plans/phase-1-vscode.md](docs/plans/phase-1-vscode.md).
+
+- [ ] `git init`; start `pyproject.toml`, `justfile`, CI and pre-commit config from the dotfiles'
+      `templates/python`.
+- [ ] `LICENSE` (MIT).
+- [ ] `palette.toml`: colours, roles, styles (settle the role list in [docs/palette.md](docs/palette.md)).
+- [ ] Tests first, then `palette.py`: palette rules (missing role, unknown colour, contrast, ΔE,
+      ANSI count).
+- [ ] Tests first, then the VS Code generator: workbench colours from `ui.*`, `diff.*`,
+      `status.*` and `ansi.*`; TextMate token rules and semantic token colours from `syntax.*`.
+      Start from the colour overrides in the dotfiles' VS Code settings.
+- [ ] `vscode/`: `package.json`, README, `CHANGELOG.md`, icon.
+- [ ] `just generate`, and a stale-output check in `just check`.
+- [ ] Preview it in VS Code locally, with screenshots in `assets/`.
+- [ ] CI runs `just check` on pushes and pull requests.
+
+## Phase 2: first release
+
+- [ ] Author: create the Marketplace publisher and Open VSX account; add the `VSCE_PAT` and
+      `OVSX_PAT` repository secrets.
+- [ ] Author: create the public GitHub repo and push.
+- [ ] Release workflow for `vscode-vX.Y.Z` tags: package the `.vsix`, attach it to a GitHub
+      release with the changelog section, publish to both stores.
+- [ ] Release the first VS Code version.
+
+## Phase 3: dotfiles switch-over for VS Code
+
+- [ ] Add the extension to `vscode-extensions.txt` and set `workbench.colorTheme`; drop the
+      colour overrides from the dotfiles' VS Code settings.
+- [ ] Point the dotfiles README and CLAUDE.md theme sections at this repo.
+- [ ] `just check` and `just e2e` pass.
+
+## Later: more ports, one at a time
+
+Each follows [docs/adding-a-port.md](docs/adding-a-port.md), gets its own 0.1.0 release, then
+replaces its file in the dotfiles, which pin its zip with `fetch_verified`.
+
+- [ ] Next: iTerm2, bat (also Codex), zsh-syntax-highlighting.
+- [ ] Terminals: Windows Terminal, Terminal.app, Ghostty, kitty, WezTerm, Alacritty.
+- [ ] CLI: delta, Vim, btop, eza, fzf.
+- [ ] Snippets: lazygit, lazydocker, Powerlevel10k.
+- [ ] Website on GitHub Pages (the design from the explainer page).
+- [ ] Palette exports for designers (JSON, CSS, GIMP), if asked for.
+
+## Review later
+
+Raised while building Phase 1; colours stay as they are until the author decides.
+
+- [ ] VS Code's theme colour reference says `editor.findRangeHighlightBackground` and
+      `editor.rangeHighlightBackground` "must not be opaque so as not to hide underlying
+      decorations". The theme sets both to an opaque `ui.line_highlight`. Option: an alpha, e.g.
+      `ui.selection@66`.
+- [ ] `just mutate` leaves 3 mutants alive that no real input can kill: `<` → `<=` in the
+      contrast and ΔE checks (`legibility.py`) and in the sRGB cutoff (`colour.py`); hex colours
+      never hit exactly 9:1, ΔE 10 or a channel of 0.04045. Option: `# pragma: no mutate` on those
+      three lines (a suppression, so the author decides).
