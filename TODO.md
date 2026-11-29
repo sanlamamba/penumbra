@@ -46,9 +46,7 @@ Build plan: [docs/plans/phase-1-vscode.md](docs/plans/phase-1-vscode.md).
 - [x] `vscode/`: `package.json`, README, `CHANGELOG.md`, icon.
 - [x] `just generate`, and a stale-output check in `just check`.
 - [x] Preview it in VS Code locally.
-- [ ] Author: replace the 1280×800 placeholders in `assets/` (`vscode-python.png`,
-      `vscode-typescript.png`, `vscode-markdown.png`) with real screenshots, then link them from
-      `vscode/README.md` too (not before: that README is the Marketplace page).
+- [ ] Author: the logo, icon and screenshots in [ASSETS.md](ASSETS.md).
 - [x] CI runs `just check` on pushes and pull requests.
 
 ## Phase 2: first release
