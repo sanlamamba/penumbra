@@ -1,6 +1,6 @@
 import pytest
 
-from penumbra_eclipse.colour import contrast_ratio, delta_e, rgb
+from penumbra.colour import contrast_ratio, delta_e, rgb
 
 
 def test_reads_hex_as_red_green_blue_channels() -> None:

@@ -1,5 +1,5 @@
 {
-  "name": "penumbra-eclipse",
+  "name": "penumbra",
   "displayName": "Penumbra",
   "description": "A dark theme for reading code, where every colour has one meaning.",
   "version": "0.1.0",
@@ -21,7 +21,7 @@
       {
         "label": "Penumbra",
         "uiTheme": "vs-dark",
-        "path": "./themes/penumbra-eclipse-color-theme.json"
+        "path": "./themes/penumbra-color-theme.json"
       }
     ]
   }

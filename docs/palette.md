@@ -1,7 +1,7 @@
 # Palette
 
 Each theme variant is one self-contained file in `palettes/`, named by its slug
-(`palettes/penumbra-eclipse.toml`). Every file defines the same roles, so a meaning never changes
+(`palettes/penumbra.toml`). Every file defines the same roles, so a meaning never changes
 between variants; only the hex values do. A file starts with two keys:
 
 - `name`: the theme's display name, such as `"Penumbra"`;

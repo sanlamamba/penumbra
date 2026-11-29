@@ -1,5 +1,5 @@
 [project]
-name = "penumbra-eclipse"
+name = "penumbra"
 version = "0.1.0"
 description = "Generates every Penumbra theme variant for every supported tool."
 requires-python = ">=3.14,<3.15"
@@ -41,7 +41,7 @@ select = [
 
 [tool.mypy]
 strict = true
-# Editors check one file at a time; without it, `import penumbra_eclipse` in tests is import-untyped.
+# Editors check one file at a time; without it, `import penumbra` in tests is import-untyped.
 mypy_path = "$MYPY_CONFIG_FILE_DIR/src"
 
 # Only what mypy misses: always-true/false checks and the code they make unreachable.
@@ -67,7 +67,7 @@ also_copy = ["palettes/"]
 
 [tool.coverage.run]
 branch = true
-source_pkgs = ["penumbra_eclipse"]
+source_pkgs = ["penumbra"]
 
 [tool.coverage.report]
 show_missing = true

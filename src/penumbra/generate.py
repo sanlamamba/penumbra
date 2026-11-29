@@ -5,11 +5,11 @@ import json
 import sys
 from pathlib import Path
 
-from penumbra_eclipse.icon import icon_png
-from penumbra_eclipse.palette import parse_palette
-from penumbra_eclipse.vscode import color_theme
+from penumbra.icon import icon_png
+from penumbra.palette import parse_palette
+from penumbra.vscode import color_theme
 
-ICON_PALETTE = "penumbra-eclipse"
+ICON_PALETTE = "penumbra"
 
 
 def outputs(root: Path) -> dict[Path, bytes]:

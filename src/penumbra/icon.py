@@ -4,8 +4,8 @@ import math
 import struct
 import zlib
 
-from penumbra_eclipse.colour import rgb
-from penumbra_eclipse.palette import Palette
+from penumbra.colour import rgb
+from penumbra.palette import Palette
 
 SIZE = 256
 CENTRE = 128

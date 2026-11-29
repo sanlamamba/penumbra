@@ -1,8 +1,8 @@
 from pathlib import Path
 
-from penumbra_eclipse.palette import parse_palette
+from penumbra.palette import parse_palette
 
-PALETTE_TEXT = (Path(__file__).parents[1] / "palettes" / "penumbra-eclipse.toml").read_text(
+PALETTE_TEXT = (Path(__file__).parents[1] / "palettes" / "penumbra.toml").read_text(
     encoding="utf-8"
 )
 

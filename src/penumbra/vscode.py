@@ -2,7 +2,7 @@
 
 from typing import NotRequired, TypedDict
 
-from penumbra_eclipse.palette import Appearance, Palette
+from penumbra.palette import Appearance, Palette
 
 
 class TokenSettings(TypedDict):

@@ -3,7 +3,7 @@
 1. Create `templates/<tool>/` with the theme file as `theme.<ext>.j2` and the install steps as
    `README.md.j2`. The generator renders the theme once per palette file, as `<slug>.<ext>`. Use
    roles (`roles.syntax.keyword`), never colour names or hex values.
-   If the format is binary or a plist, write a module in `src/penumbra_eclipse/formats/` instead.
+   If the format is binary or a plist, write a module in `src/penumbra/formats/` instead.
 2. Add the port to `ports.toml` at version 0.1.0 and create `changelogs/<tool>.md`.
 3. Add a test in `tests/` that parses the generated file with the tool's own format rules (TOML,
    JSON, plist…) and checks the key colours.

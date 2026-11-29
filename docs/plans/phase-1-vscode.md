@@ -41,18 +41,18 @@ The repo holds only `README.md`, `TODO.md` and `docs/`. There is no `.git` yet.
 2. Copy from `~/projects/backups/templates/python/`: `.gitignore`, `.pre-commit-config.yaml`,
    `justfile`, `.github/workflows/ci.yml`, and `pyproject.toml` (not `.gitlab-ci.yml`, `.vscode/`,
    `README.md` or the example test), then adapt:
-   - `name = "penumbra-eclipse"`, `version = "0.1.0"`, a one-line `description`, and
+   - `name = "penumbra"`, `version = "0.1.0"`, a one-line `description`, and
      `requires-python = ">=3.14,<3.15"` without the template's DSS comment;
-   - `example_pipeline` becomes `penumbra_eclipse` (mypy comment, `[tool.coverage.run] source_pkgs`);
+   - `example_pipeline` becomes `penumbra` (mypy comment, `[tool.coverage.run] source_pkgs`);
    - keep the dev group pins and every tool setting unchanged;
    - no runtime dependencies, and no `build` group yet (Jinja2 waits for the first text port).
 3. `LICENSE`: MIT, copyright 2026 San Lamamba P.
-4. `src/penumbra_eclipse/__init__.py` with a one-line docstring, like the template's.
+4. `src/penumbra/__init__.py` with a one-line docstring, like the template's.
 5. `uv lock`, `uv sync`, `prek install`.
 6. Add a `generate` recipe to the justfile (step 4). `check` stays exactly as in the template;
    staleness is a test (step 4), so CI needs no extra step.
 
-### 2. `palettes/penumbra-eclipse.toml`
+### 2. `palettes/penumbra.toml`
 
 One file per theme variant (decision 15); Phase 1 has only this one. Exactly this content (hex
 values from the dotfiles' `scripts/penumbra.py`):
@@ -172,7 +172,7 @@ messages, checked in this order:
 OKLab uses Björn Ottosson's matrices (https://bottosson.github.io/posts/oklab/) and `math.cbrt`.
 Don't validate the TOML's structure (tables vs strings): the file belongs to this repo.
 
-Tests parse the real `palettes/penumbra-eclipse.toml`:
+Tests parse the real `palettes/penumbra.toml`:
 
 - `tests/test_palette.py` (plain pytest, what a palette reads as): `name` and `appearance`; the
   role `syntax.keyword` resolves to `#E28AD8`; `styles` equals the two italic entries; `ansi`
@@ -190,7 +190,7 @@ Tests parse the real `palettes/penumbra-eclipse.toml`:
 
 ### 4. VS Code theme, test-first
 
-`src/penumbra_eclipse/vscode.py`:
+`src/penumbra/vscode.py`:
 
 - `color_theme(palette: Palette) -> ColorTheme`. `ColorTheme`, `TokenRule` and `TokenSettings`
   are `TypedDict`s, so tests index them without casts or `# type: ignore`.
@@ -300,18 +300,18 @@ Tests (`tests/test_vscode.py`, using the real palette through `parse_palette`):
 
 ### 5. Generator and stale check, test-first
 
-`src/penumbra_eclipse/generate.py`:
+`src/penumbra/generate.py`:
 
 - `outputs(root: Path) -> dict[Path, bytes]`: parses every `root / "palettes" / "*.toml"` and returns the
   relative path → content of every generated file. In Phase 1:
-  - `vscode/themes/penumbra-eclipse-color-theme.json` (`json.dumps(..., indent=2)` plus a newline);
+  - `vscode/themes/penumbra-color-theme.json` (`json.dumps(..., indent=2)` plus a newline);
   - `vscode/icon.png` (below).
 - `write_outputs(root)` writes them and creates directories as needed. `stale_outputs(root) -> list[Path]`
   lists the paths whose file is missing or differs.
 - `main()` (argparse, no options) writes the files and prints each written path. `just generate`
-  runs `uv run python -m penumbra_eclipse.generate`.
+  runs `uv run python -m penumbra.generate`.
 
-The icon (`icon.py`, `icon_png(palette) -> bytes`, drawn from `penumbra-eclipse.toml`) is a
+The icon (`icon.py`, `icon_png(palette) -> bytes`, drawn from `penumbra.toml`) is a
 256×256 RGBA PNG (the manifest asks for at least 128×128, 256×256 for Retina screens) drawn with
 the standard library (`zlib`, `struct`). It's generated because its colours
 come from the palette. Geometry, centred at (128, 128), with r the distance from the centre:
@@ -339,12 +339,12 @@ Tests (`tests/test_generate.py`):
 ### 6. `vscode/` (hand-written files)
 
 - `package.json`:
-  - `name` "penumbra-eclipse", `displayName` "Penumbra", `description`, `version` "0.1.0",
+  - `name` "penumbra", `displayName` "Penumbra", `description`, `version` "0.1.0",
     `publisher` "sanlamamba" (confirmed; the Marketplace never lets it change), `license` "MIT";
   - `repository` `https://github.com/sanlamamba/penumbra`, `engines.vscode` "^1.85.0",
     `categories` ["Themes"], `keywords` ["theme", "dark", "dark theme", "color theme"], `icon` "icon.png";
   - `contributes.themes`: one entry with label "Penumbra", `uiTheme` "vs-dark",
-    `path` "./themes/penumbra-eclipse-color-theme.json".
+    `path` "./themes/penumbra-color-theme.json".
 - `README.md`: the Marketplace page. Covers what the theme is, the one-meaning-per-colour
   principle, install from the Marketplace or Open VSX ("coming soon" until Phase 2), a font with
   italics, and a link to the repo. No screenshots until step 7.
@@ -354,8 +354,8 @@ Tests (`tests/test_generate.py`):
 
 Show the user how to load it unpacked, but let them run it. Themes are UI extensions: in a WSL
 window VS Code runs them on the Windows side (docs: Remote Development, WSL), so copy `vscode/`
-to `%USERPROFILE%\.vscode\extensions\sanlamamba.penumbra-eclipse-0.1.0` (for example
-`cp -r vscode "$(wslpath "$(cmd.exe /c 'echo %USERPROFILE%' | tr -d '\r')")/.vscode/extensions/sanlamamba.penumbra-eclipse-0.1.0"`),
+to `%USERPROFILE%\.vscode\extensions\sanlamamba.penumbra-0.1.0` (for example
+`cp -r vscode "$(wslpath "$(cmd.exe /c 'echo %USERPROFILE%' | tr -d '\r')")/.vscode/extensions/sanlamamba.penumbra-0.1.0"`),
 reload the window and pick "Penumbra". Copy again after each `just generate`. Check scopes
 with "Developer: Inspect Editor Tokens and Scopes". Screenshots of Python, TypeScript and Markdown
 files go in `assets/` once the user is happy.
@@ -388,11 +388,11 @@ files go in `assets/` once the user is happy.
    `ovsx` is 1.4.0). Confirm every flag with
    `npx @vscode/vsce@X.Y.Z package --help` (and `publish --help`, `npx ovsx@X.Y.Z publish --help`)
    before using it; nothing here is taken from memory.
-3. `just package`, then `unzip -l dist/penumbra-eclipse-0.1.0.vsix`: the archive holds only
+3. `just package`, then `unzip -l dist/penumbra-0.1.0.vsix`: the archive holds only
    `package.json`, `README.md`, `CHANGELOG.md`, `icon.png`, the theme JSON and VSIX metadata.
    Decided with the author: `generate.py` copies the root `LICENSE` to `vscode/LICENSE`, and
    `package.json` has a `files` allowlist, so `vsce` packages with no warnings.
-4. Optional second preview: `code --install-extension dist/penumbra-eclipse-0.1.0.vsix`.
+4. Optional second preview: `code --install-extension dist/penumbra-0.1.0.vsix`.
 
 ### 10. Release workflow (written, not run)
 
@@ -419,7 +419,7 @@ Run each and report its real result:
 
 - `uv run pytest`;
 - `just check` (ruff format check, ruff, mypy, basedpyright, pytest with coverage);
-- `uv run python -m penumbra_eclipse.generate` twice: the second run changes nothing, so the
+- `uv run python -m penumbra.generate` twice: the second run changes nothing, so the
   output is deterministic;
 - `python3 -m json.tool vscode/package.json` and the theme JSON both parse;
 - a scan for absolute home paths and emails in every file (`grep -rnE '/home/|@[a-z0-9-]+\.[a-z]{2,}'`,

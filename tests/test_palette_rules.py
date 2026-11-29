@@ -4,7 +4,7 @@ from pathlib import Path
 
 from pytest_bdd import given, parsers, scenarios, then, when
 
-from penumbra_eclipse.palette import parse_palette
+from penumbra.palette import parse_palette
 
 PALETTES = Path(__file__).parents[1] / "palettes"
 ANSI_LIST = re.compile(r"^ansi = \[.*?\]", re.MULTILINE | re.DOTALL)

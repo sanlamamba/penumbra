@@ -6,7 +6,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import Literal
 
-from penumbra_eclipse.legibility import check_legibility
+from penumbra.legibility import check_legibility
 
 type Appearance = Literal["dark", "light"]
 

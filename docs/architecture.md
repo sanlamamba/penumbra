@@ -14,7 +14,7 @@ ports.toml                each port's version (arrives with the first port other
 changelogs/<port>.md      one changelog per port (VS Code's is vscode/CHANGELOG.md, which the
                           Marketplace shows)
 templates/<tool>/         generator sources, same folder names as themes/
-src/penumbra_eclipse/     the generator
+src/penumbra/     the generator
 tests/
 pyproject.toml justfile .github/
 ```
@@ -27,14 +27,14 @@ their tool's name, so `themes/` is flat by tool. Each port is versioned and rele
 
 - Folders under `themes/` and `templates/` use the tool's own name in lowercase with hyphens
   (`windows-terminal`, `zsh-syntax-highlighting`).
-- Every generated file is `<slug>.<ext>`, one per palette file (`penumbra-eclipse.<ext>`), unless
+- Every generated file is `<slug>.<ext>`, one per palette file (`penumbra.<ext>`), unless
   the tool requires another name (VS Code: `vscode/themes/<slug>-color-theme.json`).
 - Each `themes/<tool>/README.md` holds the install steps, a one-line download command and the
   port's version. It is generated too, from `templates/<tool>/README.md.j2`.
 
 ## Generator
 
-`src/penumbra_eclipse/`:
+`src/penumbra/`:
 
 - `palette.py` parses one palette file, checks the rules in [palette.md](palette.md) and exposes
   its name, appearance and roles. A palette that breaks a rule generates nothing.

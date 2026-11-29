@@ -5,11 +5,11 @@ from pathlib import Path
 
 import pytest
 
-from penumbra_eclipse.generate import outputs, stale_outputs, write_outputs
-from penumbra_eclipse.palette import parse_palette
+from penumbra.generate import outputs, stale_outputs, write_outputs
+from penumbra.palette import parse_palette
 
 REPO_ROOT = Path(__file__).parents[1]
-THEME = Path("vscode/themes/penumbra-eclipse-color-theme.json")
+THEME = Path("vscode/themes/penumbra-color-theme.json")
 ICON = Path("vscode/icon.png")
 LICENSE = Path("vscode/LICENSE")
 
@@ -17,7 +17,7 @@ LICENSE = Path("vscode/LICENSE")
 @pytest.fixture
 def project(tmp_path: Path) -> Path:
     (tmp_path / "palettes").mkdir()
-    shutil.copy(REPO_ROOT / "palettes" / "penumbra-eclipse.toml", tmp_path / "palettes")
+    shutil.copy(REPO_ROOT / "palettes" / "penumbra.toml", tmp_path / "palettes")
     (tmp_path / "LICENSE").write_text("MIT License\n", encoding="utf-8")
     return tmp_path
 
@@ -45,14 +45,14 @@ def test_lists_a_changed_output_as_stale(project: Path) -> None:
 
 
 def test_generates_a_vscode_theme_per_palette_file(project: Path) -> None:
-    light = (project / "palettes" / "penumbra-eclipse.toml").read_text(encoding="utf-8")
-    (project / "palettes" / "penumbra-eclipse-light.toml").write_text(
+    light = (project / "palettes" / "penumbra.toml").read_text(encoding="utf-8")
+    (project / "palettes" / "penumbra-light.toml").write_text(
         light.replace('appearance = "dark"', 'appearance = "light"', 1), encoding="utf-8"
     )
 
     generated = outputs(project)
 
-    assert Path("vscode/themes/penumbra-eclipse-light-color-theme.json") in generated
+    assert Path("vscode/themes/penumbra-light-color-theme.json") in generated
 
 
 def test_ships_the_repository_licence_with_the_extension(project: Path) -> None:

@@ -3,7 +3,7 @@ Feature: Consistency
   meaning never changes between variants. A palette that breaks a rule generates nothing.
 
   Background:
-    Given the "penumbra-eclipse" palette
+    Given the "penumbra" palette
 
   Scenario: A light appearance is accepted
     Given the appearance is "light"

@@ -3,10 +3,10 @@ from pathlib import Path
 
 import pytest
 
-from penumbra_eclipse.palette import parse_palette
-from penumbra_eclipse.vscode import ColorTheme, TokenRule, color_theme
+from penumbra.palette import parse_palette
+from penumbra.vscode import ColorTheme, TokenRule, color_theme
 
-PALETTE_TEXT = (Path(__file__).parents[1] / "palettes" / "penumbra-eclipse.toml").read_text(
+PALETTE_TEXT = (Path(__file__).parents[1] / "palettes" / "penumbra.toml").read_text(
     encoding="utf-8"
 )
 

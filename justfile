@@ -21,7 +21,7 @@ test *args:
 
 # Rewrite every generated file from palettes/.
 generate:
-    uv run python -m penumbra_eclipse.generate
+    uv run python -m penumbra.generate
 
 # Package the VS Code extension into dist/ (needs Node).
 package:
@@ -35,7 +35,7 @@ publish vsix:
     npx --yes {{ ovsx }} publish --trusted-publishing --skip-duplicate --packagePath {{ vsix }}
 
 # Mutation testing, on demand: a surviving mutant is a change no test notices.
-# Narrow it to what changed: just mutate "penumbra_eclipse.module*"
+# Narrow it to what changed: just mutate "penumbra.module*"
 mutate *pattern:
     uv run mutmut run {{ pattern }}
     uv run mutmut results

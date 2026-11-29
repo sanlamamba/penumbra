@@ -3,7 +3,7 @@
 import itertools
 from collections.abc import Mapping
 
-from penumbra_eclipse.colour import contrast_ratio, delta_e
+from penumbra.colour import contrast_ratio, delta_e
 
 MIN_CONTRAST = {"ui.text": 9, "syntax.comment": 5}
 MIN_SYNTAX_CONTRAST = 6
