@@ -53,10 +53,11 @@ Build plan: [docs/plans/phase-1-vscode.md](docs/plans/phase-1-vscode.md).
 
 ## Phase 2: first release
 
-- [ ] Author: the one-time store setup in [docs/releasing.md](docs/releasing.md) (Marketplace
+- [x] Author: the one-time store setup in [docs/releasing.md](docs/releasing.md) (Marketplace
       publisher and Trusted Publishing policy; Eclipse account, Open VSX agreement and namespace).
-- [ ] Author: create the public GitHub repo and push.
-- [ ] Release the first VS Code version with the release workflow (Phase 1, step 10).
+- [x] Author: create the public GitHub repo and push.
+- [x] Release the first VS Code version with the release workflow (Phase 1, step 10):
+      `vscode-v0.1.0`, `slamamba.penumbra-theme` on the Marketplace and Open VSX (2026-11-29).
 
 ## Phase 3: dotfiles switch-over for VS Code
 
