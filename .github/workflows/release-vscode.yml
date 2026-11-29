@@ -14,7 +14,7 @@ jobs:
     permissions:
       # The tag and the GitHub release.
       contents: write
-      # Trusted Publishing to the Marketplace and Open VSX.
+      # Trusted Publishing to the Marketplace.
       id-token: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -51,6 +51,7 @@ jobs:
       - run: uvx --from rust-just==1.59.0 just publish "dist/penumbra-$VERSION.vsix"
         env:
           VERSION: ${{ steps.version.outputs.version }}
+          OVSX_PAT: ${{ secrets.OVSX_PAT }}
 
       # Last, so a failed publish leaves no tag.
       - name: Create the tag and the GitHub release

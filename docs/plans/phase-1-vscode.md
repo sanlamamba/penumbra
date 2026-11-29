@@ -369,8 +369,8 @@ files go in `assets/` once the user is happy.
 - `docs/palette.md`: replace the draft role table with the final list above, and note why there is
   no punctuation role.
 - `docs/releasing.md`: the VS Code release is the manual workflow of step 10, which creates the
-  tag; Marketplace and Open VSX publish through Trusted Publishing (OIDC), so there are no
-  `VSCE_PAT`/`OVSX_PAT` secrets; add the one-time store setup (Marketplace publisher and Trusted
+  tag; the Marketplace publishes through Trusted Publishing (OIDC, no `VSCE_PAT`) and Open VSX
+  with the `OVSX_PAT` secret; add the one-time store setup (Marketplace publisher and Trusted
   Publishing policy; Eclipse account, Open VSX Publisher Agreement and namespace).
 - `TODO.md`: decision 12 becomes "CI on pushes only checks; a manually run release workflow tags
   and releases a port" (changed on purpose by the author, 2026-11-29); Phase 2's secrets item
@@ -405,7 +405,8 @@ version comment); look each SHA up, never guess it.
 2. `uv sync --locked`, `just check`, `just package`.
 3. Publish to the Marketplace: `npx @vscode/vsce@X.Y.Z publish --oidc` with the packaged file
    (flag confirmed in step 9), job permission `id-token: write`.
-4. Publish to Open VSX: `npx ovsx@X.Y.Z publish <vsix> --trusted-publishing`.
+4. Publish to Open VSX: `npx ovsx@1.4.0 publish --packagePath <vsix> --pat "$OVSX_PAT"` (the
+   author chose a token secret for Open VSX on 2026-11-29; trusted publishing there was unverified).
 5. Last, so a failed publish leaves no tag: `gh release create vscode-v<version> <vsix>
    --target "$GITHUB_SHA" --notes-file <that changelog section>`, which creates the tag
    (`contents: write`).

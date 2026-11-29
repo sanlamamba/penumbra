@@ -26,21 +26,23 @@ The VS Code workflow (`.github/workflows/release-vscode.yml`):
 
 1. fails if the tag `vscode-v<version>` already exists or the changelog has no section for it;
 2. runs `just check` and packages the `.vsix`;
-3. publishes it to the Marketplace (`vsce`) and Open VSX (`ovsx`) through Trusted Publishing;
+3. publishes it to the Marketplace (`vsce`, Trusted Publishing) and Open VSX (`ovsx`, the
+   `OVSX_PAT` secret);
 4. last, creates the tag and the GitHub release with the changelog section and the `.vsix`, so a
    failed publish leaves no tag.
 
 ## One-time store setup
 
-No tokens are stored: both stores trust the release workflow through GitHub OIDC.
+The Marketplace trusts the release workflow through GitHub OIDC; Open VSX uses one repository
+secret, `OVSX_PAT`.
 
 - **Marketplace**: create the publisher `sanlamamba` at marketplace.visualstudio.com/manage (its
   ID never changes), then under **Trusted Publishing** add a policy for this repository's owner,
   repository and workflow `release-vscode.yml`.
 - **Open VSX**: create an Eclipse account with your GitHub username, sign the Publisher Agreement
-  on open-vsx.org, and create the namespace `sanlamamba` (`npx ovsx create-namespace sanlamamba`).
-  `ovsx publish --trusted-publishing` exists; how Open VSX links it to this repository is not yet
-  verified (Phase 2).
+  on open-vsx.org, create an access token, store it as the repository secret `OVSX_PAT`
+  (`gh secret set OVSX_PAT`), and create the namespace `sanlamamba`
+  (`npx ovsx create-namespace sanlamamba -p <token>`). Rotate the token by replacing the secret.
 
 ## Consumers
 

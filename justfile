@@ -29,10 +29,10 @@ package:
     cd vscode && npx --yes {{ vsce }} package --out ../dist/
 
 # --skip-duplicate lets a rerun finish a release that one store already took.
-# Publish a packaged extension to both stores; only the release workflow can (GitHub OIDC).
+# Publish a packaged extension to both stores (release workflow: GitHub OIDC and OVSX_PAT).
 publish vsix:
     npx --yes {{ vsce }} publish --oidc --skip-duplicate --packagePath {{ vsix }}
-    npx --yes {{ ovsx }} publish --trusted-publishing --skip-duplicate --packagePath {{ vsix }}
+    npx --yes {{ ovsx }} publish --skip-duplicate --packagePath {{ vsix }} --pat "$OVSX_PAT"
 
 # Mutation testing, on demand: a surviving mutant is a change no test notices.
 # Narrow it to what changed: just mutate "penumbra.module*"
