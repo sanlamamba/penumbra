@@ -20,7 +20,7 @@ Releases are rare, so nothing publishes on push; a release is started by hand.
 1. Move the port's "Unreleased" changelog entries under the new version and date.
 2. Bump its version (`vscode/package.json` for VS Code).
 3. `just check`, commit and push to `main`.
-4. On GitHub, run the port's release workflow (Actions → the VS Code release workflow → Run workflow).
+4. On GitHub, run the port's release workflow (Actions → Release VS Code → Run workflow).
 
 The VS Code workflow (`.github/workflows/release-vscode.yml`):
 

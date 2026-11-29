@@ -6,7 +6,7 @@
 README.md                 screenshot and the tool → folder table
 LICENSE
 themes/<tool>/            what people download: generated, committed, never edited by hand
-vscode/                   the VS Code extension; themes/*.json and icon.png inside it are generated
+vscode/                   the VS Code extension; themes/*.json, icon.png and LICENSE are generated
 assets/                   screenshots used by the READMEs
 
 palettes/<slug>.toml      one per theme variant: colours → roles → styles, the source of truth

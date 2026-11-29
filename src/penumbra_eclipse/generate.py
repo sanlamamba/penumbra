@@ -25,6 +25,7 @@ def outputs(root: Path) -> dict[Path, bytes]:
         for slug, palette in palettes.items()
     }
     files[Path("vscode/icon.png")] = icon_png(palettes[ICON_PALETTE])
+    files[Path("vscode/LICENSE")] = (root / "LICENSE").read_bytes()
     return files
 
 

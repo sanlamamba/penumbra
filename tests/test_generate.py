@@ -11,19 +11,21 @@ from penumbra_eclipse.palette import parse_palette
 REPO_ROOT = Path(__file__).parents[1]
 THEME = Path("vscode/themes/penumbra-eclipse-color-theme.json")
 ICON = Path("vscode/icon.png")
+LICENSE = Path("vscode/LICENSE")
 
 
 @pytest.fixture
 def project(tmp_path: Path) -> Path:
     (tmp_path / "palettes").mkdir()
     shutil.copy(REPO_ROOT / "palettes" / "penumbra-eclipse.toml", tmp_path / "palettes")
+    (tmp_path / "LICENSE").write_text("MIT License\n", encoding="utf-8")
     return tmp_path
 
 
 def test_lists_every_output_as_stale_before_generating(project: Path) -> None:
     stale = stale_outputs(project)
 
-    assert sorted(stale) == [ICON, THEME]
+    assert sorted(stale) == [LICENSE, ICON, THEME]
 
 
 def test_lists_nothing_as_stale_after_generating(project: Path) -> None:
@@ -51,6 +53,12 @@ def test_generates_a_vscode_theme_per_palette_file(project: Path) -> None:
     generated = outputs(project)
 
     assert Path("vscode/themes/penumbra-eclipse-light-color-theme.json") in generated
+
+
+def test_ships_the_repository_licence_with_the_extension(project: Path) -> None:
+    licence = outputs(project)[LICENSE]
+
+    assert licence == b"MIT License\n"
 
 
 def test_committed_outputs_are_current() -> None:

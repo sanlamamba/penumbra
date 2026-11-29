@@ -15,6 +15,7 @@
   "categories": ["Themes"],
   "keywords": ["theme", "dark", "dark theme", "color theme"],
   "icon": "icon.png",
+  "files": ["icon.png", "themes/*.json", "LICENSE", "README.md", "CHANGELOG.md"],
   "contributes": {
     "themes": [
       {

@@ -1,3 +1,6 @@
+vsce := "@vscode/vsce@4.1.1"
+ovsx := "ovsx@1.4.0"
+
 default: check
 
 # Format and apply safe lint fixes.
@@ -19,6 +22,17 @@ test *args:
 # Rewrite every generated file from palettes/.
 generate:
     uv run python -m penumbra_eclipse.generate
+
+# Package the VS Code extension into dist/ (needs Node).
+package:
+    mkdir -p dist
+    cd vscode && npx --yes {{ vsce }} package --out ../dist/
+
+# --skip-duplicate lets a rerun finish a release that one store already took.
+# Publish a packaged extension to both stores; only the release workflow can (GitHub OIDC).
+publish vsix:
+    npx --yes {{ vsce }} publish --oidc --skip-duplicate --packagePath {{ vsix }}
+    npx --yes {{ ovsx }} publish --trusted-publishing --skip-duplicate --packagePath {{ vsix }}
 
 # Mutation testing, on demand: a surviving mutant is a change no test notices.
 # Narrow it to what changed: just mutate "penumbra_eclipse.module*"

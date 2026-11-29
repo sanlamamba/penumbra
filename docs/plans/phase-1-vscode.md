@@ -384,12 +384,14 @@ files go in `assets/` once the user is happy.
    the sandbox).
 2. Pin `@vscode/vsce` and `ovsx` to their current versions (`npm view <pkg> version`) in one
    place: a `package` recipe in the justfile,
-   `cd vscode && npx --yes @vscode/vsce@X.Y.Z package --out ../dist/`. Confirm every flag with
+   `cd vscode && npx --yes @vscode/vsce@4.1.1 package --out ../dist/` (after `mkdir -p dist`;
+   `ovsx` is 1.4.0). Confirm every flag with
    `npx @vscode/vsce@X.Y.Z package --help` (and `publish --help`, `npx ovsx@X.Y.Z publish --help`)
    before using it; nothing here is taken from memory.
 3. `just package`, then `unzip -l dist/penumbra-eclipse-0.1.0.vsix`: the archive holds only
    `package.json`, `README.md`, `CHANGELOG.md`, `icon.png`, the theme JSON and VSIX metadata.
-   If `vsce` warns or prompts about a missing `LICENSE` in `vscode/`, stop and ask the author.
+   Decided with the author: `generate.py` copies the root `LICENSE` to `vscode/LICENSE`, and
+   `package.json` has a `files` allowlist, so `vsce` packages with no warnings.
 4. Optional second preview: `code --install-extension dist/penumbra-eclipse-0.1.0.vsix`.
 
 ### 10. Release workflow (written, not run)
