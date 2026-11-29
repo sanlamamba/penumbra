@@ -340,7 +340,7 @@ Tests (`tests/test_generate.py`):
 
 - `package.json`:
   - `name` "penumbra", `displayName` "Penumbra", `description`, `version` "0.1.0",
-    `publisher` "sanlamamba" (confirmed; the Marketplace never lets it change), `license` "MIT";
+    `publisher` "slamamba" (`sanlamamba` was taken; the Marketplace never lets it change), `license` "MIT";
   - `repository` `https://github.com/sanlamamba/penumbra`, `engines.vscode` "^1.85.0",
     `categories` ["Themes"], `keywords` ["theme", "dark", "dark theme", "color theme"], `icon` "icon.png";
   - `contributes.themes`: one entry with label "Penumbra", `uiTheme` "vs-dark",
@@ -354,8 +354,8 @@ Tests (`tests/test_generate.py`):
 
 Show the user how to load it unpacked, but let them run it. Themes are UI extensions: in a WSL
 window VS Code runs them on the Windows side (docs: Remote Development, WSL), so copy `vscode/`
-to `%USERPROFILE%\.vscode\extensions\sanlamamba.penumbra-0.1.0` (for example
-`cp -r vscode "$(wslpath "$(cmd.exe /c 'echo %USERPROFILE%' | tr -d '\r')")/.vscode/extensions/sanlamamba.penumbra-0.1.0"`),
+to `%USERPROFILE%\.vscode\extensions\slamamba.penumbra-0.1.0` (for example
+`cp -r vscode "$(wslpath "$(cmd.exe /c 'echo %USERPROFILE%' | tr -d '\r')")/.vscode/extensions/slamamba.penumbra-0.1.0"`),
 reload the window and pick "Penumbra". Copy again after each `just generate`. Check scopes
 with "Developer: Inspect Editor Tokens and Scopes". Screenshots of Python, TypeScript and Markdown
 files go in `assets/` once the user is happy.

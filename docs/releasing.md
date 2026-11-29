@@ -36,13 +36,13 @@ The VS Code workflow (`.github/workflows/release-vscode.yml`):
 The Marketplace trusts the release workflow through GitHub OIDC; Open VSX uses one repository
 secret, `OVSX_PAT`.
 
-- **Marketplace**: create the publisher `sanlamamba` at marketplace.visualstudio.com/manage (its
+- **Marketplace**: create the publisher `slamamba` at marketplace.visualstudio.com/manage (its
   ID never changes), then under **Trusted Publishing** add a policy for this repository's owner,
   repository and workflow `release-vscode.yml`.
 - **Open VSX**: create an Eclipse account with your GitHub username, sign the Publisher Agreement
   on open-vsx.org, create an access token, store it as the repository secret `OVSX_PAT`
-  (`gh secret set OVSX_PAT`), and create the namespace `sanlamamba`
-  (`npx ovsx create-namespace sanlamamba -p <token>`). Rotate the token by replacing the secret.
+  (`gh secret set OVSX_PAT`), and create the namespace `slamamba`
+  (`npx ovsx create-namespace slamamba -p <token>`). Rotate the token by replacing the secret.
 
 ## Consumers
 
