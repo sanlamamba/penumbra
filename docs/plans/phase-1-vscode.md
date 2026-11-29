@@ -62,7 +62,7 @@ values from the dotfiles' `scripts/penumbra.py`):
 # in [colors]; roles name what a colour means, and ports only ever ask for roles. Rules are in
 # docs/palette.md.
 
-name = "Penumbra Eclipse"
+name = "Penumbra"
 appearance = "dark"
 
 [colors]
@@ -339,11 +339,11 @@ Tests (`tests/test_generate.py`):
 ### 6. `vscode/` (hand-written files)
 
 - `package.json`:
-  - `name` "penumbra-eclipse", `displayName` "Penumbra Eclipse", `description`, `version` "0.1.0",
+  - `name` "penumbra-eclipse", `displayName` "Penumbra", `description`, `version` "0.1.0",
     `publisher` "sanlamamba" (confirmed; the Marketplace never lets it change), `license` "MIT";
-  - `repository` `https://github.com/sanlamamba/penumbra-eclipse`, `engines.vscode` "^1.85.0",
+  - `repository` `https://github.com/sanlamamba/penumbra`, `engines.vscode` "^1.85.0",
     `categories` ["Themes"], `keywords` ["theme", "dark", "dark theme", "color theme"], `icon` "icon.png";
-  - `contributes.themes`: one entry with label "Penumbra Eclipse", `uiTheme` "vs-dark",
+  - `contributes.themes`: one entry with label "Penumbra", `uiTheme` "vs-dark",
     `path` "./themes/penumbra-eclipse-color-theme.json".
 - `README.md`: the Marketplace page. Covers what the theme is, the one-meaning-per-colour
   principle, install from the Marketplace or Open VSX ("coming soon" until Phase 2), a font with
@@ -356,7 +356,7 @@ Show the user how to load it unpacked, but let them run it. Themes are UI extens
 window VS Code runs them on the Windows side (docs: Remote Development, WSL), so copy `vscode/`
 to `%USERPROFILE%\.vscode\extensions\sanlamamba.penumbra-eclipse-0.1.0` (for example
 `cp -r vscode "$(wslpath "$(cmd.exe /c 'echo %USERPROFILE%' | tr -d '\r')")/.vscode/extensions/sanlamamba.penumbra-eclipse-0.1.0"`),
-reload the window and pick "Penumbra Eclipse". Copy again after each `just generate`. Check scopes
+reload the window and pick "Penumbra". Copy again after each `just generate`. Check scopes
 with "Developer: Inspect Editor Tokens and Scopes". Screenshots of Python, TypeScript and Markdown
 files go in `assets/` once the user is happy.
 

@@ -8,7 +8,7 @@ Settled on 2026-11-29. Change one only on purpose, and update this list when you
 
 | # | Decision | Why |
 |---|---|---|
-| 1 | Name **Penumbra Eclipse**, slug `penumbra-eclipse` everywhere (repo, files, extension ID). | "Penumbra" is already an established theme (nealmckee/penumbra). |
+| 1 | Name **Penumbra**, slug `penumbra-eclipse` everywhere (files, extension ID, Python package) (changed on purpose 2026-11-29; was: Penumbra Eclipse). | The slug stays distinct from nealmckee/penumbra, the reason the name was Penumbra Eclipse. |
 | 2 | Public repo under the author's GitHub account, MIT licence. | It's a theme for others to use. |
 | 3 | One repo, files grouped by tool in `themes/<port>/`, generated and committed. | Visitors look for their tool's name (Tokyo Night's layout); one repo is manageable alone, unlike one repo per tool (Catppuccin, Dracula). |
 | 4 | Every port generated from `palettes/*.toml`; no generated file is edited by hand; CI fails on stale output. | One colour change updates every tool. |
@@ -22,7 +22,7 @@ Settled on 2026-11-29. Change one only on purpose, and update this list when you
 | 12 | CI on pushes only checks; a release workflow, started by hand, tags and releases a port (changed on purpose 2026-11-29; was: pushing a tag releases). | Nothing publishes by accident; releases are rare. |
 | 13 | The dotfiles install pinned releases checked by sha256 (or the extension, for VS Code), not a git submodule. | The dotfiles test exactly what users get. |
 | 14 | The website comes after the first releases. | Ship the theme first. |
-| 15 | Each theme variant is its own self-contained palette file, `palettes/<slug>.toml`, with the same roles (Penumbra Eclipse is `penumbra-eclipse`; a light one would be **Penumbra Eclipse Light**, `penumbra-eclipse-light`). Every port writes one file per variant; one VS Code extension ships them all. Added 2026-11-29. | New variants without code changes; one install, picked in the theme picker. |
+| 15 | Each theme variant is its own self-contained palette file, `palettes/<slug>.toml`, with the same roles (Penumbra is `penumbra-eclipse`; a light one would be **Penumbra Light**, `penumbra-eclipse-light`). Every port writes one file per variant; one VS Code extension ships them all. Added 2026-11-29. | New variants without code changes; one install, picked in the theme picker. |
 
 ## Phase 0: dotfiles
 

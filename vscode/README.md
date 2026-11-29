@@ -1,4 +1,4 @@
-# Penumbra Eclipse
+# Penumbra
 
 A dark theme for reading code, named for the light at an eclipse's edge.
 
@@ -11,7 +11,7 @@ and no two syntax colours are closer than 10 in OKLab ΔE, so small tokens stay 
 
 ## Install
 
-From the Visual Studio Marketplace or Open VSX (coming soon): search for **Penumbra Eclipse**,
+From the Visual Studio Marketplace or Open VSX (coming soon): search for **Penumbra**,
 install it, then pick it with **Preferences: Color Theme**.
 
 ## Font
@@ -22,4 +22,4 @@ Code or Fira Code iScript.
 ## More
 
 How the theme is built:
-[github.com/sanlamamba/penumbra-eclipse](https://github.com/sanlamamba/penumbra-eclipse).
+[github.com/sanlamamba/penumbra](https://github.com/sanlamamba/penumbra).

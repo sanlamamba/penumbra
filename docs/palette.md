@@ -4,7 +4,7 @@ Each theme variant is one self-contained file in `palettes/`, named by its slug
 (`palettes/penumbra-eclipse.toml`). Every file defines the same roles, so a meaning never changes
 between variants; only the hex values do. A file starts with two keys:
 
-- `name`: the theme's display name, such as `"Penumbra Eclipse"`;
+- `name`: the theme's display name, such as `"Penumbra"`;
 - `appearance`: `"dark"` or `"light"`; ports use it for the theme type (VS Code `type`, `uiTheme`).
 
 Then three layers. Only the first contains hex values.
@@ -17,7 +17,7 @@ Then three layers. Only the first contains hex values.
 ## Roles
 
 Every palette file defines exactly these 25 roles (`ROLES` in `palette.py`). A role is added when
-a port needs it, never ahead. Colours below are Penumbra Eclipse's.
+a port needs it, never ahead. Colours below are Penumbra's.
 
 | Group | Role → colour |
 |---|---|

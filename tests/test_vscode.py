@@ -65,12 +65,12 @@ def test_maps_terminal_colours_in_ansi_slot_order() -> None:
 
 
 def test_takes_name_and_type_from_the_palette() -> None:
-    text = palette_text_with('name = "Penumbra Eclipse"', 'name = "Penumbra Eclipse Light"')
+    text = palette_text_with('name = "Penumbra"', 'name = "Penumbra Light"')
     text = text.replace('appearance = "dark"', 'appearance = "light"', 1)
 
     theme = color_theme(parse_palette(text))
 
-    assert (theme["name"], theme["type"]) == ("Penumbra Eclipse Light", "light")
+    assert (theme["name"], theme["type"]) == ("Penumbra Light", "light")
 
 
 @pytest.mark.parametrize(

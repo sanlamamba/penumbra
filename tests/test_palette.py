@@ -10,7 +10,7 @@ PALETTE_TEXT = (Path(__file__).parents[1] / "palettes" / "penumbra-eclipse.toml"
 def test_reads_name_and_appearance() -> None:
     palette = parse_palette(PALETTE_TEXT)
 
-    assert (palette.name, palette.appearance) == ("Penumbra Eclipse", "dark")
+    assert (palette.name, palette.appearance) == ("Penumbra", "dark")
 
 
 def test_resolves_roles_to_hex() -> None:

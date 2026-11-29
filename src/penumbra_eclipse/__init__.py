@@ -1,1 +1,1 @@
-"""Generates every Penumbra Eclipse port from the palette files in palettes/."""
+"""Generates every Penumbra port from the palette files in palettes/."""

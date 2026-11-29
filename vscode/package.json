@@ -1,13 +1,13 @@
 {
   "name": "penumbra-eclipse",
-  "displayName": "Penumbra Eclipse",
+  "displayName": "Penumbra",
   "description": "A dark theme for reading code, where every colour has one meaning.",
   "version": "0.1.0",
   "publisher": "sanlamamba",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/sanlamamba/penumbra-eclipse"
+    "url": "https://github.com/sanlamamba/penumbra"
   },
   "engines": {
     "vscode": "^1.85.0"
@@ -18,7 +18,7 @@
   "contributes": {
     "themes": [
       {
-        "label": "Penumbra Eclipse",
+        "label": "Penumbra",
         "uiTheme": "vs-dark",
         "path": "./themes/penumbra-eclipse-color-theme.json"
       }

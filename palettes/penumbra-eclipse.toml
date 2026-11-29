@@ -2,7 +2,7 @@
 # in [colors]; roles name what a colour means, and ports only ever ask for roles. Rules are in
 # docs/palette.md.
 
-name = "Penumbra Eclipse"
+name = "Penumbra"
 appearance = "dark"
 
 [colors]

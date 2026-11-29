@@ -1,4 +1,4 @@
-# Penumbra Eclipse
+# Penumbra
 
 A dark theme for reading code, named for the light at an eclipse's edge. Every colour has one
 meaning everywhere: sky blue is a function in your editor, your diff, your shell and your git log.

@@ -1,7 +1,7 @@
 [project]
 name = "penumbra-eclipse"
 version = "0.1.0"
-description = "Generates every Penumbra Eclipse theme variant for every supported tool."
+description = "Generates every Penumbra theme variant for every supported tool."
 requires-python = ">=3.14,<3.15"
 dependencies = []
 
