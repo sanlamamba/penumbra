@@ -3,13 +3,15 @@
 ## Layout
 
 ```
-README.md                 screenshot and the tool → folder table
+README.md                 screenshot, featured variants' code legends, install steps per tool
 LICENSE
 themes/<tool>/            what people download: generated, committed, never edited by hand
 vscode/                   the VS Code extension; themes/*.json, icon.png and LICENSE are generated
-assets/                   screenshots used by the READMEs
+assets/                   screenshots used by the READMEs; the swatches in palette/<slug>/ and the
+                          code legends in legend/<slug>.svg are generated
 
 palettes/<slug>.toml      one per theme variant: colours → roles → styles, the source of truth
+palettes/README.md        the variants page, generated: every variant's legend and colours
 ports.toml                each port's version (arrives with the first port other than VS Code)
 changelogs/<port>.md      one changelog per port (VS Code's is vscode/CHANGELOG.md, which the
                           Marketplace shows)
@@ -37,11 +39,14 @@ their tool's name, so `themes/` is flat by tool. Each port is versioned and rele
 `src/penumbra/`:
 
 - `palette.py` parses one palette file, checks the rules in [palette.md](palette.md) and exposes
-  its name, appearance and roles. A palette that breaks a rule generates nothing.
+  its name, appearance, colours and roles. A palette that breaks a rule generates nothing.
 - `legibility.py` holds the WCAG contrast and ΔE rules, the same for every variant;
   `colour.py` the colour science they use (WCAG 2 contrast ratio, OKLab distance).
 - `vscode.py` builds the VS Code colour theme from a palette's roles; `icon.py` draws the
-  extension icon from the main palette.
+  extension icon from the main palette; `swatch.py` draws the colour swatches.
+  `raster.py` holds the antialiased drawing and PNG encoding they share.
+- `legend.py` draws each variant's code legend as SVG, and `variants.py` writes the variants
+  page from every palette.
 - `formats/` holds code for formats a text template can't express: the tmTheme and iTerm2 plists
   and the binary-archived Terminal.app profile.
 - `generate.py` renders, for every palette file, every `templates/<tool>/` (Jinja2) or `formats/`

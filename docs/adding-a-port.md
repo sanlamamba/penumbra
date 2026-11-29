@@ -8,7 +8,8 @@
 3. Add a test in `tests/` that parses the generated file with the tool's own format rules (TOML,
    JSON, plist…) and checks the key colours.
 4. `just generate` writes `themes/<tool>/`; `just check` must pass.
-5. Add the tool to the table in the main README and a line under "Unreleased" in its changelog.
+5. Add the tool's install steps under "Install" in the main README, take it out of "More tools",
+   and add a line under "Unreleased" in its changelog.
 6. Screenshot it with the tool itself into `assets/<tool>.png` and link it from the template README.
 
 A config the user also edits for other reasons (lazygit, Powerlevel10k) ships as a snippet to

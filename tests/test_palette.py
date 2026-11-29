@@ -29,3 +29,9 @@ def test_resolves_ansi_slots_to_hex() -> None:
     palette = parse_palette(PALETTE_TEXT)
 
     assert (palette.ansi[0], palette.ansi[8], palette.ansi[15]) == ("#31313F", "#838595", "#E3E4EC")
+
+
+def test_resolves_colours_by_name_to_hex() -> None:
+    palette = parse_palette(PALETTE_TEXT)
+
+    assert (palette.colours["umbra"], palette.colours["sky"]) == ("#15151E", "#80ACF8")

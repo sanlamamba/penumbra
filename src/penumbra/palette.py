@@ -48,6 +48,7 @@ HEX = re.compile(r"#[0-9A-F]{6}")
 class Palette:
     name: str
     appearance: Appearance
+    colours: Mapping[str, str]
     roles: Mapping[str, str]
     styles: Mapping[str, str]
     ansi: tuple[str, ...]
@@ -112,6 +113,7 @@ def parse_palette(text: str) -> Palette:
     return Palette(
         name=document["name"],
         appearance=appearance,
+        colours=colours,
         roles={role: colours[colour] for role, colour in role_colours.items()},
         styles=styles,
         ansi=tuple(colours[colour] for colour in ansi_colours),

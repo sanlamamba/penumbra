@@ -9,11 +9,32 @@
     "type": "git",
     "url": "https://github.com/sanlamamba/penumbra"
   },
+  "bugs": {
+    "url": "https://github.com/sanlamamba/penumbra/issues"
+  },
+  "homepage": "https://github.com/sanlamamba/penumbra#readme",
   "engines": {
     "vscode": "^1.85.0"
   },
   "categories": ["Themes"],
-  "keywords": ["theme", "dark", "dark theme", "color theme"],
+  "keywords": [
+    "theme",
+    "dark",
+    "dark theme",
+    "color theme",
+    "colour theme",
+    "syntax highlighting",
+    "italic",
+    "accessible",
+    "accessibility",
+    "wcag",
+    "contrast",
+    "readable",
+    "legible",
+    "terminal",
+    "diff",
+    "penumbra"
+  ],
   "icon": "icon.png",
   "files": ["icon.png", "themes/*.json", "LICENSE", "README.md", "CHANGELOG.md"],
   "contributes": {

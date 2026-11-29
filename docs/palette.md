@@ -10,7 +10,8 @@ between variants; only the hex values do. A file starts with two keys:
 Then three layers. Only the first contains hex values.
 
 1. **`[colors]`**: the 18 named colours, from umbra (darkest) to photosphere (brightest), then the
-   seven accents. The table is in the [main README](../README.md#palette).
+   seven accents. Every variant's colours are on the generated
+   [variants page](../palettes/README.md).
 2. **`[roles]`**: what each thing on screen is, pointing at a colour name. Templates use roles only.
 3. **`[styles]`**: font styles per role: `syntax.comment` and `syntax.keyword` are italic.
 
@@ -57,3 +58,12 @@ file in `palettes/`.
 2. `just generate`, then `just check`.
 3. Release every port whose output changed (see [releasing.md](releasing.md)); a colour change
    usually touches all of them.
+
+## Adding a variant
+
+1. Copy a palette file to `palettes/<slug>.toml`, then change its `name`, `appearance` and hex
+   values.
+2. `just generate` writes its VS Code theme, swatches, code legend and section on the variants
+   page; add it to `contributes.themes` in `vscode/package.json`. `just check` must pass.
+3. The main README's Variants section shows at most two legends side by side; the rest are on
+   the variants page. To feature the new one, add or swap in `assets/legend/<slug>.svg` there.

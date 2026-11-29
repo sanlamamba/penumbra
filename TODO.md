@@ -8,7 +8,7 @@ Settled on 2026-11-29. Change one only on purpose, and update this list when you
 
 | # | Decision | Why |
 |---|---|---|
-| 1 | Name **Penumbra**, slug `penumbra` (repo, files, Python package); the extension is `penumbra-theme`, ID `slamamba.penumbra-theme`, listed as **Penumbra Theme**, because the Marketplace already has an extension named `penumbra` and one displayed as "Penumbra"; the theme picker still shows "Penumbra" (changed on purpose 2026-11-29, before the first release; was: Penumbra Eclipse, `penumbra-eclipse`). | The author's choice; the README says it is not related to nealmckee/penumbra, and the publisher prefix keeps the extension ID unique. |
+| 1 | Name **Penumbra**, slug `penumbra` (repo, files, Python package); the extension is `penumbra-theme`, ID `slamamba.penumbra-theme`, listed as **Penumbra Theme**, because the Marketplace already has an extension named `penumbra` and one displayed as "Penumbra"; the theme picker still shows "Penumbra" (changed on purpose 2026-11-29, before the first release; was: Penumbra Eclipse, `penumbra-eclipse`). | The author's choice; the publisher prefix keeps the extension ID unique. The READMEs carry no "not related to nealmckee/penumbra" line: public copy says only what users need (changed on purpose 2026-11-29). |
 | 2 | Public repo under the author's GitHub account, MIT licence. | It's a theme for others to use. |
 | 3 | One repo, files grouped by tool in `themes/<port>/`, generated and committed. | Visitors look for their tool's name (Tokyo Night's layout); one repo is manageable alone, unlike one repo per tool (Catppuccin, Dracula). |
 | 4 | Every port generated from `palettes/*.toml`; no generated file is edited by hand; CI fails on stale output. | One colour change updates every tool. |
@@ -80,6 +80,9 @@ replaces its file in the dotfiles, which pin its zip with `fetch_verified`.
 
 Raised while building Phase 1; colours stay as they are until the author decides.
 
+- [ ] A French `description` for the extension inside VS Code: `"description": "%description%"`
+      with `package.nls.json` and `package.nls.fr.json`, both added to `files`. The stores
+      always show the English text; only French VS Code users see it.
 - [ ] VS Code's theme colour reference says `editor.findRangeHighlightBackground` and
       `editor.rangeHighlightBackground` "must not be opaque so as not to hide underlying
       decorations". The theme sets both to an opaque `ui.line_highlight`. Option: an alpha, e.g.

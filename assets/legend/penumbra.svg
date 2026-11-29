@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="300" viewBox="0 0 820 300" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15">
+<rect width="820" height="300" rx="12" fill="#1D1D26" stroke="#363645"/>
+<text x="32" y="36" fill="#E3E4EC" font-weight="bold">Penumbra</text>
+<line x1="446" y1="52" x2="446" y2="284" stroke="#363645"/>
+<text x="32" y="76" fill="#616270">1</text>
+<text y="76" xml:space="preserve"><tspan x="68" fill="#918CB8" font-style="italic"># Fetch a user, retrying on timeouts.</tspan></text>
+<circle cx="469" cy="71" r="5" fill="#918CB8"/>
+<text x="480" y="76"><tspan fill="#C1C3D0">comment</tspan><tspan dx="8" fill="#838595">earthshine</tspan></text>
+<text x="32" y="104" fill="#616270">2</text>
+<text y="104" xml:space="preserve"><tspan x="68" fill="#E28AD8" font-style="italic">def</tspan><tspan x="95" fill="#C1C3D0"> </tspan><tspan x="104" fill="#80ACF8">fetch_user</tspan><tspan x="194" fill="#C1C3D0">(</tspan><tspan x="203" fill="#F37574">user_id</tspan><tspan x="266" fill="#C1C3D0">: </tspan><tspan x="284" fill="#EACB72">int</tspan><tspan x="311" fill="#C1C3D0">) </tspan><tspan x="329" fill="#62CBD0">-&gt;</tspan><tspan x="347" fill="#C1C3D0"> </tspan><tspan x="356" fill="#EACB72">User</tspan><tspan x="392" fill="#C1C3D0">:</tspan></text>
+<circle cx="469" cy="99" r="5" fill="#80ACF8"/>
+<text x="480" y="104"><tspan fill="#C1C3D0">function</tspan><tspan dx="8" fill="#838595">sky</tspan></text>
+<circle cx="631" cy="99" r="5" fill="#EACB72"/>
+<text x="642" y="104"><tspan fill="#C1C3D0">type</tspan><tspan dx="8" fill="#838595">gold</tspan></text>
+<text x="32" y="132" fill="#616270">3</text>
+<text y="132" xml:space="preserve"><tspan x="68" fill="#C1C3D0">    </tspan><tspan x="104" fill="#E28AD8" font-style="italic">for</tspan><tspan x="131" fill="#C1C3D0"> attempt </tspan><tspan x="212" fill="#E28AD8" font-style="italic">in</tspan><tspan x="230" fill="#C1C3D0"> </tspan><tspan x="239" fill="#80ACF8">range</tspan><tspan x="284" fill="#C1C3D0">(</tspan><tspan x="293" fill="#F09C5B">RETRIES</tspan><tspan x="356" fill="#C1C3D0">):</tspan></text>
+<circle cx="469" cy="127" r="5" fill="#E28AD8"/>
+<text x="480" y="132"><tspan fill="#C1C3D0">keyword</tspan><tspan dx="8" fill="#838595">prominence</tspan></text>
+<text x="32" y="160" fill="#616270">4</text>
+<text y="160" xml:space="preserve"><tspan x="68" fill="#C1C3D0">        user </tspan><tspan x="185" fill="#62CBD0">=</tspan><tspan x="194" fill="#C1C3D0"> cache.</tspan><tspan x="257" fill="#80ACF8">get</tspan><tspan x="284" fill="#C1C3D0">(</tspan><tspan x="293" fill="#F37574">user_id</tspan><tspan x="356" fill="#C1C3D0">)</tspan></text>
+<circle cx="469" cy="155" r="5" fill="#F37574"/>
+<text x="480" y="160"><tspan fill="#C1C3D0">parameter</tspan><tspan dx="8" fill="#838595">chromosphere</tspan></text>
+<text x="32" y="188" fill="#616270">5</text>
+<text y="188" xml:space="preserve"><tspan x="68" fill="#C1C3D0">        </tspan><tspan x="140" fill="#E28AD8" font-style="italic">if</tspan><tspan x="158" fill="#C1C3D0"> user </tspan><tspan x="212" fill="#E28AD8" font-style="italic">is not</tspan><tspan x="266" fill="#C1C3D0"> </tspan><tspan x="275" fill="#F09C5B">None</tspan><tspan x="311" fill="#C1C3D0">:</tspan></text>
+<text x="32" y="216" fill="#616270">6</text>
+<text y="216" xml:space="preserve"><tspan x="68" fill="#C1C3D0">            </tspan><tspan x="176" fill="#E28AD8" font-style="italic">return</tspan><tspan x="230" fill="#C1C3D0"> user</tspan></text>
+<text x="32" y="244" fill="#616270">7</text>
+<text y="244" xml:space="preserve"><tspan x="68" fill="#C1C3D0">        </tspan><tspan x="140" fill="#80ACF8">sleep</tspan><tspan x="185" fill="#C1C3D0">(</tspan><tspan x="194" fill="#F09C5B">0.5</tspan><tspan x="221" fill="#C1C3D0"> </tspan><tspan x="230" fill="#62CBD0">*</tspan><tspan x="239" fill="#C1C3D0"> attempt)</tspan></text>
+<circle cx="469" cy="239" r="5" fill="#F09C5B"/>
+<text x="480" y="244"><tspan fill="#C1C3D0">number</tspan><tspan dx="8" fill="#838595">horizon</tspan></text>
+<circle cx="631" cy="239" r="5" fill="#62CBD0"/>
+<text x="642" y="244"><tspan fill="#C1C3D0">operator</tspan><tspan dx="8" fill="#838595">diamond</tspan></text>
+<text x="32" y="272" fill="#616270">8</text>
+<text y="272" xml:space="preserve"><tspan x="68" fill="#C1C3D0">    </tspan><tspan x="104" fill="#E28AD8" font-style="italic">raise</tspan><tspan x="149" fill="#C1C3D0"> </tspan><tspan x="158" fill="#EACB72">LookupError</tspan><tspan x="257" fill="#C1C3D0">(</tspan><tspan x="266" fill="#8CCB6A">"user not found"</tspan><tspan x="410" fill="#C1C3D0">)</tspan></text>
+<circle cx="469" cy="267" r="5" fill="#8CCB6A"/>
+<text x="480" y="272"><tspan fill="#C1C3D0">string</tspan><tspan dx="8" fill="#838595">aurora</tspan></text>
+</svg>

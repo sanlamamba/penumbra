@@ -12,6 +12,9 @@ REPO_ROOT = Path(__file__).parents[1]
 THEME = Path("vscode/themes/penumbra-color-theme.json")
 ICON = Path("vscode/icon.png")
 LICENSE = Path("vscode/LICENSE")
+SKY_SWATCH = Path("assets/palette/penumbra/sky.png")
+LEGEND = Path("assets/legend/penumbra.svg")
+VARIANTS = Path("palettes/README.md")
 
 
 @pytest.fixture
@@ -25,7 +28,9 @@ def project(tmp_path: Path) -> Path:
 def test_lists_every_output_as_stale_before_generating(project: Path) -> None:
     stale = stale_outputs(project)
 
-    assert sorted(stale) == [LICENSE, ICON, THEME]
+    assert (
+        set(stale) == set(outputs(project)) >= {LICENSE, ICON, THEME, SKY_SWATCH, LEGEND, VARIANTS}
+    )
 
 
 def test_lists_nothing_as_stale_after_generating(project: Path) -> None:
@@ -53,6 +58,30 @@ def test_generates_a_vscode_theme_per_palette_file(project: Path) -> None:
     generated = outputs(project)
 
     assert Path("vscode/themes/penumbra-light-color-theme.json") in generated
+
+
+def test_generates_a_swatch_per_colour_per_palette_file(project: Path) -> None:
+    generated = outputs(project)
+
+    swatches = sorted(path.stem for path in generated if path.parent == SKY_SWATCH.parent)
+    colours = sorted(
+        parse_palette((project / "palettes" / "penumbra.toml").read_text(encoding="utf-8")).colours
+    )
+    assert swatches == colours
+
+
+def test_lists_every_palette_file_on_the_variants_page(project: Path) -> None:
+    light = (project / "palettes" / "penumbra.toml").read_text(encoding="utf-8")
+    (project / "palettes" / "penumbra-light.toml").write_text(
+        light.replace('name = "Penumbra"', 'name = "Penumbra Light"', 1), encoding="utf-8"
+    )
+
+    page = outputs(project)[VARIANTS].decode()
+
+    assert "## Penumbra\n" in page
+    assert "## Penumbra Light\n" in page
+    assert "../assets/legend/penumbra-light.svg" in page
+    assert "`#80ACF8`" in page
 
 
 def test_ships_the_repository_licence_with_the_extension(project: Path) -> None:
