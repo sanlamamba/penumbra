@@ -354,8 +354,8 @@ Tests (`tests/test_generate.py`):
 
 Show the user how to load it unpacked, but let them run it. Themes are UI extensions: in a WSL
 window VS Code runs them on the Windows side (docs: Remote Development, WSL), so copy `vscode/`
-to `%USERPROFILE%\.vscode\extensions\slamamba.penumbra-0.1.0` (for example
-`cp -r vscode "$(wslpath "$(cmd.exe /c 'echo %USERPROFILE%' | tr -d '\r')")/.vscode/extensions/slamamba.penumbra-0.1.0"`),
+to `%USERPROFILE%\.vscode\extensions\slamamba.penumbra-theme-0.1.0` (for example
+`cp -r vscode "$(wslpath "$(cmd.exe /c 'echo %USERPROFILE%' | tr -d '\r')")/.vscode/extensions/slamamba.penumbra-theme-0.1.0"`),
 reload the window and pick "Penumbra". Copy again after each `just generate`. Check scopes
 with "Developer: Inspect Editor Tokens and Scopes". Screenshots of Python, TypeScript and Markdown
 files go in `assets/` once the user is happy.
@@ -388,11 +388,11 @@ files go in `assets/` once the user is happy.
    `ovsx` is 1.4.0). Confirm every flag with
    `npx @vscode/vsce@X.Y.Z package --help` (and `publish --help`, `npx ovsx@X.Y.Z publish --help`)
    before using it; nothing here is taken from memory.
-3. `just package`, then `unzip -l dist/penumbra-0.1.0.vsix`: the archive holds only
+3. `just package`, then `unzip -l dist/penumbra-theme-0.1.0.vsix`: the archive holds only
    `package.json`, `README.md`, `CHANGELOG.md`, `icon.png`, the theme JSON and VSIX metadata.
    Decided with the author: `generate.py` copies the root `LICENSE` to `vscode/LICENSE`, and
    `package.json` has a `files` allowlist, so `vsce` packages with no warnings.
-4. Optional second preview: `code --install-extension dist/penumbra-0.1.0.vsix`.
+4. Optional second preview: `code --install-extension dist/penumbra-theme-0.1.0.vsix`.
 
 ### 10. Release workflow (written, not run)
 

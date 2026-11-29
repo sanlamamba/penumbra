@@ -48,7 +48,7 @@ jobs:
       - run: uv sync --locked
       - run: uvx --from rust-just==1.59.0 just check
       - run: uvx --from rust-just==1.59.0 just package
-      - run: uvx --from rust-just==1.59.0 just publish "dist/penumbra-$VERSION.vsix"
+      - run: uvx --from rust-just==1.59.0 just publish "dist/penumbra-theme-$VERSION.vsix"
         env:
           VERSION: ${{ steps.version.outputs.version }}
           OVSX_PAT: ${{ secrets.OVSX_PAT }}
@@ -60,5 +60,5 @@ jobs:
           TAG: ${{ steps.version.outputs.tag }}
           VERSION: ${{ steps.version.outputs.version }}
         run: |
-          gh release create "$TAG" "dist/penumbra-$VERSION.vsix" \
+          gh release create "$TAG" "dist/penumbra-theme-$VERSION.vsix" \
             --target "$GITHUB_SHA" --title "VS Code $VERSION" --notes-file notes.md
