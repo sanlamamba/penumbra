@@ -8,7 +8,7 @@ Settled on 2026-11-29. Change one only on purpose, and update this list when you
 
 | # | Decision | Why |
 |---|---|---|
-| 1 | Name **Penumbra**, slug `penumbra` (repo, files, Python package); the extension is `penumbra-theme`, ID `slamamba.penumbra-theme`, because the Marketplace already has an extension named `penumbra` (changed on purpose 2026-11-29, before the first release; was: Penumbra Eclipse, `penumbra-eclipse`). | The author's choice; the README says it is not related to nealmckee/penumbra, and the publisher prefix keeps the extension ID unique. |
+| 1 | Name **Penumbra**, slug `penumbra` (repo, files, Python package); the extension is `penumbra-theme`, ID `slamamba.penumbra-theme`, listed as **Penumbra Theme**, because the Marketplace already has an extension named `penumbra` and one displayed as "Penumbra"; the theme picker still shows "Penumbra" (changed on purpose 2026-11-29, before the first release; was: Penumbra Eclipse, `penumbra-eclipse`). | The author's choice; the README says it is not related to nealmckee/penumbra, and the publisher prefix keeps the extension ID unique. |
 | 2 | Public repo under the author's GitHub account, MIT licence. | It's a theme for others to use. |
 | 3 | One repo, files grouped by tool in `themes/<port>/`, generated and committed. | Visitors look for their tool's name (Tokyo Night's layout); one repo is manageable alone, unlike one repo per tool (Catppuccin, Dracula). |
 | 4 | Every port generated from `palettes/*.toml`; no generated file is edited by hand; CI fails on stale output. | One colour change updates every tool. |

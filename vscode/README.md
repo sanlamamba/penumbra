@@ -11,7 +11,7 @@ and no two syntax colours are closer than 10 in OKLab ΔE, so small tokens stay 
 
 ## Install
 
-From the Visual Studio Marketplace or Open VSX (coming soon): search for **Penumbra**,
+From the Visual Studio Marketplace or Open VSX (coming soon): search for **Penumbra Theme**,
 install it, then pick it with **Preferences: Color Theme**.
 
 ## Font

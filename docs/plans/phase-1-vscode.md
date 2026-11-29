@@ -339,7 +339,7 @@ Tests (`tests/test_generate.py`):
 ### 6. `vscode/` (hand-written files)
 
 - `package.json`:
-  - `name` "penumbra", `displayName` "Penumbra", `description`, `version` "0.1.0",
+  - `name` "penumbra", `displayName` "Penumbra Theme" (the Marketplace has a "Penumbra"), `description`, `version` "0.1.0",
     `publisher` "slamamba" (`sanlamamba` was taken; the Marketplace never lets it change), `license` "MIT";
   - `repository` `https://github.com/sanlamamba/penumbra`, `engines.vscode` "^1.85.0",
     `categories` ["Themes"], `keywords` ["theme", "dark", "dark theme", "color theme"], `icon` "icon.png";
