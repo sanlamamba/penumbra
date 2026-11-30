@@ -24,6 +24,8 @@ build-backend = "uv_build"
 
 [tool.ruff]
 line-length = 100
+# A separate tool with its own requirements; its samples are rendered as they are.
+extend-exclude = ["extras"]
 
 [tool.ruff.lint]
 # Explicit list: ruff 0.17 dropped several DTZ rules from its defaults.
