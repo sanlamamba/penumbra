@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Seven new variants beside Penumbra: Midnight, Clear (colour-blind safe), Dusk and Rose (dark);
+  Light, Blush and Paper (light). Every variant meets the same WCAG contrast rules.
 - Store page: rewritten, with colour swatches and what each accent means.
 - Marketplace: more search keywords, and Issues and Homepage links.
 

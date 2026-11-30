@@ -6,9 +6,9 @@ import pytest
 from penumbra.palette import parse_palette
 from penumbra.vscode import ColorTheme, TokenRule, color_theme
 
-PALETTE_TEXT = (Path(__file__).parents[1] / "palettes" / "penumbra.toml").read_text(
-    encoding="utf-8"
-)
+PALETTES = Path(__file__).parents[1] / "palettes"
+PALETTE_TEXT = (PALETTES / "variants" / "penumbra.toml").read_text(encoding="utf-8")
+FAMILY_TEXT = (PALETTES / "family.toml").read_text(encoding="utf-8")
 
 
 def palette_text_with(old: str, new: str) -> str:
@@ -22,7 +22,7 @@ def rule_for(theme: ColorTheme, scope: str) -> TokenRule:
 
 
 def test_uses_only_palette_colours_with_optional_alpha() -> None:
-    palette = parse_palette(PALETTE_TEXT)
+    palette = parse_palette(PALETTE_TEXT, FAMILY_TEXT)
     palette_hexes = set(palette.roles.values()) | set(palette.ansi)
 
     theme = color_theme(palette)
@@ -50,13 +50,13 @@ def test_uses_only_palette_colours_with_optional_alpha() -> None:
     ],
 )
 def test_maps_workbench_colours_to_roles(key: str, expected: str) -> None:
-    theme = color_theme(parse_palette(PALETTE_TEXT))
+    theme = color_theme(parse_palette(PALETTE_TEXT, FAMILY_TEXT))
 
     assert theme["colors"][key] == expected
 
 
 def test_maps_terminal_colours_in_ansi_slot_order() -> None:
-    theme = color_theme(parse_palette(PALETTE_TEXT))
+    theme = color_theme(parse_palette(PALETTE_TEXT, FAMILY_TEXT))
 
     assert (theme["colors"]["terminal.ansiBlack"], theme["colors"]["terminal.ansiBrightBlack"]) == (
         "#31313F",
@@ -68,7 +68,7 @@ def test_takes_name_and_type_from_the_palette() -> None:
     text = palette_text_with('name = "Penumbra"', 'name = "Penumbra Light"')
     text = text.replace('appearance = "dark"', 'appearance = "light"', 1)
 
-    theme = color_theme(parse_palette(text))
+    theme = color_theme(parse_palette(text, FAMILY_TEXT))
 
     assert (theme["name"], theme["type"]) == ("Penumbra Light", "light")
 
@@ -87,39 +87,40 @@ def test_takes_name_and_type_from_the_palette() -> None:
     ],
 )
 def test_colours_syntax_scopes_by_role(scope: str, expected: str) -> None:
-    theme = color_theme(parse_palette(PALETTE_TEXT))
+    theme = color_theme(parse_palette(PALETTE_TEXT, FAMILY_TEXT))
 
     assert rule_for(theme, scope)["settings"]["foreground"] == expected
 
 
 @pytest.mark.parametrize("scope", ["comment", "keyword"])
 def test_italicises_comments_and_keywords(scope: str) -> None:
-    theme = color_theme(parse_palette(PALETTE_TEXT))
+    theme = color_theme(parse_palette(PALETTE_TEXT, FAMILY_TEXT))
 
     assert rule_for(theme, scope)["settings"]["fontStyle"] == "italic"
 
 
 def test_takes_font_styles_from_the_palette() -> None:
-    text = palette_text_with('"syntax.keyword" = "italic"\n', "")
+    assert '"syntax.keyword" = "italic"\n' in FAMILY_TEXT
+    family = FAMILY_TEXT.replace('"syntax.keyword" = "italic"\n', "", 1)
 
-    theme = color_theme(parse_palette(text))
+    theme = color_theme(parse_palette(PALETTE_TEXT, family))
 
     assert rule_for(theme, "keyword")["settings"]["fontStyle"] == ""
 
 
 def test_enables_semantic_highlighting() -> None:
-    theme = color_theme(parse_palette(PALETTE_TEXT))
+    theme = color_theme(parse_palette(PALETTE_TEXT, FAMILY_TEXT))
 
     assert theme["semanticHighlighting"] is True
 
 
 def test_colours_semantic_parameters_as_variables() -> None:
-    theme = color_theme(parse_palette(PALETTE_TEXT))
+    theme = color_theme(parse_palette(PALETTE_TEXT, FAMILY_TEXT))
 
     assert theme["semanticTokenColors"]["parameter"] == {"foreground": "#F37574"}
 
 
 def test_italicises_semantic_keywords() -> None:
-    theme = color_theme(parse_palette(PALETTE_TEXT))
+    theme = color_theme(parse_palette(PALETTE_TEXT, FAMILY_TEXT))
 
     assert theme["semanticTokenColors"]["keyword"] == {"foreground": "#E28AD8", "italic": True}

@@ -1,6 +1,29 @@
-"""Colour science on #RRGGBB values: WCAG 2 contrast and OKLab distance."""
+"""Colour science on #RRGGBB values: WCAG 2 contrast, OKLab distance, colour blindness."""
 
 import math
+from typing import Literal
+
+type Deficiency = Literal["protanopia", "deuteranopia", "tritanopia"]
+
+# Machado, Oliveira & Fernandes (2009), Table 1, severity 1.0, applied to linear RGB:
+# https://www.inf.ufrgs.br/~oliveira/pubs_files/CVD_Simulation/CVD_Simulation.html
+DEFICIENCIES: dict[Deficiency, tuple[tuple[float, float, float], ...]] = {
+    "protanopia": (
+        (0.152286, 1.052583, -0.204868),
+        (0.114503, 0.786281, 0.099216),
+        (-0.003882, -0.048116, 1.051998),
+    ),
+    "deuteranopia": (
+        (0.367322, 0.860646, -0.227968),
+        (0.280085, 0.672501, 0.047413),
+        (-0.011820, 0.042940, 0.968881),
+    ),
+    "tritanopia": (
+        (1.255528, -0.076749, -0.178779),
+        (-0.078411, 0.930809, 0.147602),
+        (0.004733, 0.691367, 0.303900),
+    ),
+}
 
 
 def contrast_ratio(first: str, second: str) -> float:
@@ -12,6 +35,21 @@ def contrast_ratio(first: str, second: str) -> float:
 def delta_e(first: str, second: str) -> float:
     """OKLab distance times 100, with Björn Ottosson's matrices (https://bottosson.github.io/posts/oklab/)."""
     return 100 * math.dist(_oklab(first), _oklab(second))
+
+
+def simulate(hex_value: str, deficiency: Deficiency) -> str:
+    """How hex_value looks to someone with the deficiency, as #RRGGBB."""
+
+    def encode(channel: float) -> str:
+        channel = min(max(channel, 0), 1)
+        srgb = 12.92 * channel if channel <= 0.0031308 else 1.055 * channel ** (1 / 2.4) - 0.055
+        return f"{round(255 * srgb):02X}"
+
+    linear = _linear_rgb(hex_value)
+    return "#" + "".join(
+        encode(sum(weight * value for weight, value in zip(row, linear, strict=True)))
+        for row in DEFICIENCIES[deficiency]
+    )
 
 
 def rgb(hex_value: str) -> tuple[int, int, int]:

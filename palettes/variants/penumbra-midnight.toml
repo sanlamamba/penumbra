@@ -1,0 +1,24 @@
+# Midnight: Penumbra on a near-black (OLED) background, with brighter text and accents.
+
+name = "Penumbra Midnight"
+appearance = "dark"
+
+[colors]
+umbra = "#050409"
+penumbra = "#0D0D12"
+twilight = "#1A1A21"
+shadowband = "#2C2C35"
+limb = "#30313B"
+antumbra = "#3A3B48"
+dust = "#5D5E67"
+haze = "#898994"
+earthshine = "#9792C1"
+corona = "#D3D3DB"
+photosphere = "#ECEDF2"
+chromosphere = "#FF7C7F"
+horizon = "#F0A04F"
+gold = "#EFD272"
+aurora = "#91D570"
+diamond = "#6BD8DC"
+sky = "#90B8FF"
+prominence = "#ED91E3"

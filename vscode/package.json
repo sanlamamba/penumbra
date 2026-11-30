@@ -1,7 +1,7 @@
 {
   "name": "penumbra-theme",
   "displayName": "Penumbra Theme",
-  "description": "A dark theme for reading code, where every colour has one meaning.",
+  "description": "A theme for reading code, where every colour has one meaning, in eight dark and light variants.",
   "version": "0.1.1",
   "publisher": "slamamba",
   "license": "MIT",
@@ -39,6 +39,41 @@
   "files": ["icon.png", "themes/*.json", "LICENSE", "README.md", "CHANGELOG.md"],
   "contributes": {
     "themes": [
+      {
+        "label": "Penumbra Blush",
+        "uiTheme": "vs",
+        "path": "./themes/penumbra-blush-color-theme.json"
+      },
+      {
+        "label": "Penumbra Clear",
+        "uiTheme": "vs-dark",
+        "path": "./themes/penumbra-clear-color-theme.json"
+      },
+      {
+        "label": "Penumbra Dusk",
+        "uiTheme": "vs-dark",
+        "path": "./themes/penumbra-dusk-color-theme.json"
+      },
+      {
+        "label": "Penumbra Light",
+        "uiTheme": "vs",
+        "path": "./themes/penumbra-light-color-theme.json"
+      },
+      {
+        "label": "Penumbra Midnight",
+        "uiTheme": "vs-dark",
+        "path": "./themes/penumbra-midnight-color-theme.json"
+      },
+      {
+        "label": "Penumbra Paper",
+        "uiTheme": "vs",
+        "path": "./themes/penumbra-paper-color-theme.json"
+      },
+      {
+        "label": "Penumbra Rose",
+        "uiTheme": "vs-dark",
+        "path": "./themes/penumbra-rose-color-theme.json"
+      },
       {
         "label": "Penumbra",
         "uiTheme": "vs-dark",

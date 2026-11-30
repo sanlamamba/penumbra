@@ -1,0 +1,24 @@
+# Blush: Penumbra Light on a soft pink-white background.
+
+name = "Penumbra Blush"
+appearance = "light"
+
+[colors]
+umbra = "#F7EEF1"
+penumbra = "#FEF4F7"
+twilight = "#F5EAEE"
+shadowband = "#E8DADF"
+limb = "#E0D2D7"
+antumbra = "#E7C6D2"
+dust = "#A4979C"
+haze = "#76686D"
+earthshine = "#6F598A"
+corona = "#433339"
+photosphere = "#2A2124"
+chromosphere = "#B51422"
+horizon = "#822A00"
+gold = "#755600"
+aurora = "#076900"
+diamond = "#00646D"
+sky = "#1A50BD"
+prominence = "#902D87"

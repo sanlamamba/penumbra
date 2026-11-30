@@ -1,0 +1,24 @@
+# Dusk: a warm, amber-tinted Penumbra with softer blues, for evenings.
+
+name = "Penumbra Dusk"
+appearance = "dark"
+
+[colors]
+umbra = "#1C140F"
+penumbra = "#241C17"
+twilight = "#2D251E"
+shadowband = "#3C3128"
+limb = "#42362C"
+antumbra = "#4B3B2D"
+dust = "#6D6258"
+haze = "#94877D"
+earthshine = "#A18CA6"
+corona = "#CFC5BD"
+photosphere = "#E8E2DD"
+chromosphere = "#F77780"
+horizon = "#D59049"
+gold = "#EDC37D"
+aurora = "#9FBF6C"
+diamond = "#93DBCE"
+sky = "#8CB6E1"
+prominence = "#F0A5C8"

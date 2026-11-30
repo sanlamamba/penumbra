@@ -1,0 +1,24 @@
+# Paper: Penumbra Light on warm, sepia-tinted paper.
+
+name = "Penumbra Paper"
+appearance = "light"
+
+[colors]
+umbra = "#F2E9DC"
+penumbra = "#F7EFE0"
+twilight = "#EFE5D6"
+shadowband = "#E3D6C3"
+limb = "#DBCEBB"
+antumbra = "#D7C7AD"
+dust = "#A09482"
+haze = "#736650"
+earthshine = "#65597D"
+corona = "#43341B"
+photosphere = "#2C2314"
+chromosphere = "#A6223A"
+horizon = "#7C2700"
+gold = "#715200"
+aurora = "#2B6211"
+diamond = "#005F68"
+sky = "#1A52A1"
+prominence = "#843072"

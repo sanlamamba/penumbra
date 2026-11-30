@@ -1,0 +1,24 @@
+# Light: Penumbra on a cool, near-white background.
+
+name = "Penumbra Light"
+appearance = "light"
+
+[colors]
+umbra = "#F2F4FA"
+penumbra = "#F9FAFD"
+twilight = "#EEF0F7"
+shadowband = "#DEE1EA"
+limb = "#D6D9E2"
+antumbra = "#C9D1EA"
+dust = "#9A9DA4"
+haze = "#6A6D77"
+earthshine = "#665E92"
+corona = "#363943"
+photosphere = "#23262C"
+chromosphere = "#B8112A"
+horizon = "#862B00"
+gold = "#775800"
+aurora = "#086B00"
+diamond = "#00666F"
+sky = "#1C53C0"
+prominence = "#922F89"

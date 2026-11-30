@@ -3,12 +3,10 @@ import zlib
 from pathlib import Path
 
 from penumbra.colour import rgb
-from penumbra.palette import parse_palette
+from penumbra.palette import load_palettes
 from penumbra.swatch import swatch_png
 
-PALETTE = parse_palette(
-    (Path(__file__).parents[1] / "palettes" / "penumbra.toml").read_text(encoding="utf-8")
-)
+PALETTE = load_palettes(Path(__file__).parents[1] / "palettes")["penumbra"]
 
 type Pixel = tuple[int, int, int, int]
 

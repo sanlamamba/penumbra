@@ -1,22 +1,27 @@
 # Penumbra
 
-**A dark theme for reading code**, named for the soft light at an eclipse's edge.
+**A theme for reading code**, named for the soft light at an eclipse's edge.
+
+Eight variants: **Penumbra** (the default), **Midnight**, **Clear** (colour-blind safe), **Dusk** and
+**Rose** are dark; **Light**, **Blush** and **Paper** are light.
 
 | One colour, one meaning | Readable for hours | Distinct at a glance |
 |:--|:--|:--|
-| Sky blue is always a function, gold a type, green a string, pink a keyword: in your code, your diffs and the integrated terminal. | Text is 9.5:1 on the background, every syntax colour at least 6:1 and comments 5.3:1 (WCAG 2). | No two syntax colours are closer than 10 in OKLab ΔE, so short tokens never blur together. |
+| Sky blue is always a function, gold a type, green a string, pink a keyword: in your code, your diffs and the integrated terminal. | In every variant, text is at least 9:1 on the background, every syntax colour 6:1 and comments 5:1 (WCAG 2). | No two syntax colours are closer than 10 in OKLab ΔE, so short tokens never blur together. |
 
 ## Install
 
 1. Open the Extensions view (<kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>X</kbd>, or
    <kbd>⌘</kbd> <kbd>Shift</kbd> <kbd>X</kbd> on macOS) and install **Penumbra Theme**.
 2. Open the theme picker (<kbd>Ctrl</kbd> <kbd>K</kbd> then <kbd>Ctrl</kbd> <kbd>T</kbd>, or
-   <kbd>⌘</kbd> <kbd>K</kbd> then <kbd>⌘</kbd> <kbd>T</kbd>) and choose **Penumbra**.
+   <kbd>⌘</kbd> <kbd>K</kbd> then <kbd>⌘</kbd> <kbd>T</kbd>) and choose **Penumbra** or one of its variants.
 
 Using VSCodium, Cursor or another Open VSX editor? It's on
 [Open VSX](https://open-vsx.org/extension/slamamba/penumbra-theme) too.
 
 ## Colours
+
+Penumbra, the default:
 
 | | Colour | Hex | In code | In diffs and the editor |
 |:-:|:--|:--|:--|:--|

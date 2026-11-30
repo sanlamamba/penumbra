@@ -1,0 +1,24 @@
+# Rose: Penumbra on deep rose and plum.
+
+name = "Penumbra Rose"
+appearance = "dark"
+
+[colors]
+umbra = "#1E1119"
+penumbra = "#281821"
+twilight = "#312129"
+shadowband = "#412C38"
+limb = "#47313D"
+antumbra = "#533546"
+dust = "#725D68"
+haze = "#9B828F"
+earthshine = "#998BB6"
+corona = "#D3C1CA"
+photosphere = "#EADFE4"
+chromosphere = "#F4787E"
+horizon = "#E79A4B"
+gold = "#E9CB71"
+aurora = "#8CCB72"
+diamond = "#65CBCF"
+sky = "#88B2FE"
+prominence = "#E787D4"

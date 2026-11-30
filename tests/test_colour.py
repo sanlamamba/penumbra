@@ -1,6 +1,6 @@
 import pytest
 
-from penumbra.colour import contrast_ratio, delta_e, rgb
+from penumbra.colour import contrast_ratio, delta_e, rgb, simulate
 
 
 def test_reads_hex_as_red_green_blue_channels() -> None:
@@ -31,3 +31,9 @@ def test_delta_e_from_black_to_white_is_100() -> None:
     distance = delta_e("#000000", "#FFFFFF")
 
     assert distance == pytest.approx(100, abs=0.01)
+
+
+def test_simulates_pure_red_under_protanopia() -> None:
+    seen = simulate("#FF0000", "protanopia")
+
+    assert seen == "#6D5F00"

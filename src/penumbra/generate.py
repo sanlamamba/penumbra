@@ -1,4 +1,4 @@
-"""Writes every generated file from the palettes in palettes/: `just generate`."""
+"""Writes every generated file from the palette variants in palettes/: `just generate`."""
 
 import argparse
 import json
@@ -7,7 +7,7 @@ from pathlib import Path
 
 from penumbra.icon import icon_png
 from penumbra.legend import legend_svg
-from penumbra.palette import parse_palette
+from penumbra.palette import load_palettes
 from penumbra.swatch import swatch_png
 from penumbra.variants import variants_page
 from penumbra.vscode import color_theme
@@ -17,10 +17,7 @@ ICON_PALETTE = "penumbra"
 
 def outputs(root: Path) -> dict[Path, bytes]:
     """Every generated file, as a path relative to root mapped to its content."""
-    palettes = {
-        path.stem: parse_palette(path.read_text(encoding="utf-8"))
-        for path in sorted((root / "palettes").glob("*.toml"))
-    }
+    palettes = load_palettes(root / "palettes")
     files = {
         Path("vscode/themes") / f"{slug}-color-theme.json": (
             json.dumps(color_theme(palette), indent=2) + "\n"

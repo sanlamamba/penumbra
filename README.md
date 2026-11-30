@@ -2,7 +2,7 @@
 
 # Penumbra
 
-**A dark theme for reading code.**<br>
+**A theme for reading code, in eight dark and light variants.**<br>
 Named for the soft light at an eclipse's edge.
 
 [![Install for VS Code](https://img.shields.io/badge/VS_Code-Install-80ACF8?style=for-the-badge&labelColor=1D1D26)](https://marketplace.visualstudio.com/items?itemName=slamamba.penumbra-theme)
@@ -16,12 +16,14 @@ Named for the soft light at an eclipse's edge.
 
 | One colour, one meaning | Readable for hours | Distinct at a glance |
 |:--|:--|:--|
-| Sky blue is always a function, gold a type, green a string, pink a keyword: in your code, your diffs and your terminal. | Text is 9.5:1 on the background, every syntax colour at least 6:1 and comments 5.3:1 (WCAG 2). | No two syntax colours are closer than 10 in OKLab ΔE, so short tokens never blur together. |
+| Sky blue is always a function, gold a type, green a string, pink a keyword: in your code, your diffs and your terminal. | In every variant, text is at least 9:1 on the background, every syntax colour 6:1 and comments 5:1 (WCAG 2). | No two syntax colours are closer than 10 in OKLab ΔE, so short tokens never blur together. |
 
 ## Variants
 
-<img src="assets/legend/penumbra.svg" alt="Penumbra: a highlighted code sample with each syntax colour labelled" width="100%">
+<img src="assets/legend/penumbra.svg" alt="Penumbra: a highlighted code sample with each syntax colour labelled" width="49%"> <img src="assets/legend/penumbra-light.svg" alt="Penumbra Light: the same code sample on a light background" width="49%">
 
+Eight variants: **Penumbra** (the default), **Midnight**, **Clear** (colour-blind safe), **Dusk** and
+**Rose** are dark; **Light**, **Blush** and **Paper** are light.
 Every variant, with all its colours and hex values: [palettes/](palettes/README.md).
 
 ## Install
@@ -31,7 +33,7 @@ Every variant, with all its colours and hex values: [palettes/](palettes/README.
 1. Open the Extensions view (<kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>X</kbd>, or
    <kbd>⌘</kbd> <kbd>Shift</kbd> <kbd>X</kbd> on macOS) and install **Penumbra Theme**.
 2. Open the theme picker (<kbd>Ctrl</kbd> <kbd>K</kbd> then <kbd>Ctrl</kbd> <kbd>T</kbd>, or
-   <kbd>⌘</kbd> <kbd>K</kbd> then <kbd>⌘</kbd> <kbd>T</kbd>) and choose **Penumbra**.
+   <kbd>⌘</kbd> <kbd>K</kbd> then <kbd>⌘</kbd> <kbd>T</kbd>) and choose **Penumbra** or one of its variants.
 
 ### VSCodium, Cursor and other Open VSX editors
 
@@ -53,7 +55,7 @@ all from the same palette. Watch this repository for releases to hear when they 
 ## Contributing
 
 Found a token in the wrong colour? [Open an issue](https://github.com/sanlamamba/penumbra/issues).
-Every theme file is generated from [`palettes/penumbra.toml`](palettes/penumbra.toml); the
+Every theme file is generated from [`palettes/`](palettes/) (`family.toml` and one file per variant); the
 [docs](docs/) explain how, and how to add a tool.
 
 <div align="center">

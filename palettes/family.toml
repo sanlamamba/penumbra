@@ -1,0 +1,58 @@
+# What every Penumbra variant shares. Each file in variants/ gives its name, appearance and the
+# hex value of every colour below; it may point single roles at other colours. Roles name what a
+# colour means, and ports only ever ask for roles. Rules are in docs/palette.md.
+
+colours = [
+    "umbra", "penumbra", "twilight", "shadowband", "limb", "antumbra", "dust", "haze", "earthshine",
+    "corona", "photosphere", "chromosphere", "horizon", "gold", "aurora", "diamond", "sky",
+    "prominence",
+]
+
+[roles.ui]
+background = "penumbra"
+panel = "umbra"
+line_highlight = "twilight"
+border = "limb"
+selection = "antumbra"
+invisible = "dust"
+text_muted = "haze"
+text = "corona"
+text_bright = "photosphere"
+focus = "sky"
+link = "diamond"
+
+[roles.syntax]
+comment = "earthshine"
+keyword = "prominence"
+operator = "diamond"
+function = "sky"
+type = "gold"
+variable = "chromosphere"
+string = "aurora"
+constant = "horizon"
+
+[roles.diff]
+added = "aurora"
+deleted = "chromosphere"
+modified = "gold"
+conflict = "horizon"
+
+[roles.status]
+error = "chromosphere"
+warning = "gold"
+
+[styles]
+"syntax.comment" = "italic"
+"syntax.keyword" = "italic"
+
+[terminal]
+# ANSI 0-15 per appearance. Bright variants keep the same hue; only black and white step up. On a
+# light background black is the text colour and white the lightest grey.
+dark = [
+    "shadowband", "chromosphere", "aurora", "gold", "sky", "prominence", "diamond", "corona",
+    "haze", "chromosphere", "aurora", "gold", "sky", "prominence", "diamond", "photosphere",
+]
+light = [
+    "corona", "chromosphere", "aurora", "gold", "sky", "prominence", "diamond", "dust", "haze",
+    "chromosphere", "aurora", "gold", "sky", "prominence", "diamond", "shadowband",
+]

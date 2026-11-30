@@ -10,7 +10,8 @@ vscode/                   the VS Code extension; themes/*.json, icon.png and LIC
 assets/                   screenshots used by the READMEs; the swatches in palette/<slug>/ and the
                           code legends in legend/<slug>.svg are generated
 
-palettes/<slug>.toml      one per theme variant: colours → roles → styles, the source of truth
+palettes/family.toml      what every variant shares: colour names, roles, styles, terminal
+palettes/variants/<slug>.toml  one per variant: its name, appearance and hex values
 palettes/README.md        the variants page, generated: every variant's legend and colours
 ports.toml                each port's version (arrives with the first port other than VS Code)
 changelogs/<port>.md      one changelog per port (VS Code's is vscode/CHANGELOG.md, which the
@@ -38,10 +39,12 @@ their tool's name, so `themes/` is flat by tool. Each port is versioned and rele
 
 `src/penumbra/`:
 
-- `palette.py` parses one palette file, checks the rules in [palette.md](palette.md) and exposes
-  its name, appearance, colours and roles. A palette that breaks a rule generates nothing.
-- `legibility.py` holds the WCAG contrast and ΔE rules, the same for every variant;
-  `colour.py` the colour science they use (WCAG 2 contrast ratio, OKLab distance).
+- `palette.py` loads `palettes/`: it merges `family.toml` with each variant, checks the rules in
+  [palette.md](palette.md) and exposes each variant's name, appearance, colours and roles. A variant that
+  breaks a rule generates nothing.
+- `legibility.py` holds the WCAG contrast, ΔE and colour-blind safety rules, the same for every
+  variant; `colour.py` the colour science they use (WCAG 2 contrast ratio, OKLab distance,
+  colour-blindness simulation).
 - `vscode.py` builds the VS Code colour theme from a palette's roles; `icon.py` draws the
   extension icon from the main palette; `swatch.py` draws the colour swatches.
   `raster.py` holds the antialiased drawing and PNG encoding they share.
@@ -49,7 +52,7 @@ their tool's name, so `themes/` is flat by tool. Each port is versioned and rele
   page from every palette.
 - `formats/` holds code for formats a text template can't express: the tmTheme and iTerm2 plists
   and the binary-archived Terminal.app profile.
-- `generate.py` renders, for every palette file, every `templates/<tool>/` (Jinja2) or `formats/`
+- `generate.py` renders, for every variant, every `templates/<tool>/` (Jinja2) or `formats/`
   module into `themes/<tool>/` and the VS Code theme JSON into `vscode/themes/`.
 
 Templates see roles only, never colour names or hex values; a test enforces it.

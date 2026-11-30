@@ -1,6 +1,7 @@
 Feature: Consistency
-  Every theme variant defines the same roles, each pointing at one of its own colours, so a
-  meaning never changes between variants. A palette that breaks a rule generates nothing.
+  Every theme variant gives a hex value to each colour the family names, and the family's roles
+  point at those colours, so a meaning never changes between variants. A variant may point single
+  roles at other colours. A palette that breaks a rule generates nothing.
 
   Background:
     Given the "penumbra" palette
@@ -14,6 +15,16 @@ Feature: Consistency
     Given the appearance is "dim"
     When the palette is checked
     Then it is refused with "appearance must be 'dark' or 'light', got 'dim'"
+
+  Scenario: A variant missing one of the family's colours is refused
+    Given the variant has no colour "umbra"
+    When the palette is checked
+    Then it is refused with "missing colours: umbra"
+
+  Scenario: A variant colour the family doesn't name is refused
+    Given the variant adds colour "nova" as "#FFFFFF"
+    When the palette is checked
+    Then it is refused with "unknown colours: nova"
 
   Scenario: A colour that is not #RRGGBB is refused
     Given colour "penumbra" is "#1D1D2"
@@ -37,18 +48,34 @@ Feature: Consistency
     When the palette is checked
     Then it is refused with "role 'syntax.keyword' points at unknown colour 'pink'"
 
-  Scenario: Fewer than 16 terminal colours are refused
-    Given the last terminal colour is removed
+  Scenario: A variant may point a role at another of its colours
+    Given the variant points role "diff.added" at "sky"
     When the palette is checked
-    Then it is refused with "terminal.ansi needs 16 colours, got 15"
+    Then it is accepted
+
+  Scenario: A variant pointing an unknown role is refused
+    Given the variant points role "syntax.sparkle" at "sky"
+    When the palette is checked
+    Then it is refused with "unknown roles: syntax.sparkle"
+
+  Scenario: A variant pointing a role at an unknown colour is refused
+    Given the variant points role "diff.added" at "pink"
+    When the palette is checked
+    Then it is refused with "role 'diff.added' points at unknown colour 'pink'"
+
+  Scenario: Fewer than 16 terminal colours are refused
+    Given the last dark terminal colour is removed
+    When the palette is checked
+    Then it is refused with "terminal.dark needs 16 colours, got 15"
 
   Scenario: A terminal colour pointing at an unknown colour is refused
-    Given terminal colour 0 is "void"
+    Given dark terminal colour 0 is "void"
     When the palette is checked
-    Then it is refused with "terminal.ansi slot 0 points at unknown colour 'void'"
+    Then it is refused with "terminal.dark slot 0 points at unknown colour 'void'"
 
   Scenario: A colour no role or terminal slot uses is refused
-    Given a new colour "nova" is "#FFFFFF"
+    Given the family adds colour "nova"
+    And the variant adds colour "nova" as "#FFFFFF"
     When the palette is checked
     Then it is refused with "colour 'nova' is not used by any role or ANSI slot"
 

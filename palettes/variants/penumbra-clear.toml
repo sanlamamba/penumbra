@@ -1,0 +1,29 @@
+# Clear: Penumbra for colour-blind eyes. Added lines are sky blue, not green, and the accents are
+# retuned so they stay apart under protanopia, deuteranopia and tritanopia.
+
+name = "Penumbra Clear"
+appearance = "dark"
+colour_blind_safe = true
+
+[colors]
+umbra = "#15151E"
+penumbra = "#1D1D26"
+twilight = "#252530"
+shadowband = "#31313F"
+limb = "#363645"
+antumbra = "#3B3B4F"
+dust = "#616270"
+haze = "#838595"
+earthshine = "#918EAF"
+corona = "#C1C3D0"
+photosphere = "#E3E4EC"
+chromosphere = "#F47978"
+horizon = "#FFA237"
+gold = "#FDD65E"
+aurora = "#9DCE86"
+diamond = "#71DEE2"
+sky = "#7EB5FF"
+prominence = "#D696D3"
+
+[roles.diff]
+added = "sky"  # blue against red stays apart under every colour-vision deficiency

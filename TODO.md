@@ -12,7 +12,7 @@ Settled on 2026-11-29. Change one only on purpose, and update this list when you
 | 2 | Public repo under the author's GitHub account, MIT licence. | It's a theme for others to use. |
 | 3 | One repo, files grouped by tool in `themes/<port>/`, generated and committed. | Visitors look for their tool's name (Tokyo Night's layout); one repo is manageable alone, unlike one repo per tool (Catppuccin, Dracula). |
 | 4 | Every port generated from `palettes/*.toml`; no generated file is edited by hand; CI fails on stale output. | One colour change updates every tool. |
-| 5 | Each palette file has a `name`, an `appearance` (dark or light) and three layers: colours (only place with hex), roles (`ui.*`, `syntax.*`, `diff.*`, `status.*`, `terminal.ansi`), styles. Ports use roles only. | One meaning per colour, enforced by the tooling. |
+| 5 | Colours (only place with hex, in each variant), roles (`ui.*`, `syntax.*`, `diff.*`, `status.*`), styles and terminal mappings (in the family); see decision 15 for the files. Ports use roles only. | One meaning per colour, enforced by the tooling. |
 | 6 | The palette loader enforces the contrast, ΔE and ANSI rules. | The theme's promises stay true. |
 | 7 | **Every port has its own version**, tag (`<port>-vX.Y.Z`), changelog and release. The palette itself is not versioned. | Each port grows on its own. |
 | 8 | **The first release is VS Code only.** iTerm2, bat and zsh-syntax-highlighting come next, then the rest, one at a time. | Ship one port well before widening. |
@@ -22,13 +22,15 @@ Settled on 2026-11-29. Change one only on purpose, and update this list when you
 | 12 | CI on pushes only checks; a release workflow, started by hand, tags and releases a port (changed on purpose 2026-11-29; was: pushing a tag releases). | Nothing publishes by accident; releases are rare. |
 | 13 | The dotfiles install pinned releases checked by sha256 (or the extension, for VS Code), not a git submodule. | The dotfiles test exactly what users get. |
 | 14 | The website comes after the first releases. | Ship the theme first. |
-| 15 | Each theme variant is its own self-contained palette file, `palettes/<slug>.toml`, with the same roles (Penumbra is `penumbra`; a light one would be **Penumbra Light**, `penumbra-light`). Every port writes one file per variant; one VS Code extension ships them all. Added 2026-11-29. | New variants without code changes; one install, picked in the theme picker. |
+| 15 | Penumbra is a family of eight variants: Penumbra (default), Midnight, Clear, Dusk, Rose (dark); Light, Blush, Paper (light). What they share (colour names, roles, styles, terminal mappings) is in `palettes/family.toml`; each variant, `palettes/variants/<slug>.toml`, holds its name, appearance and hex values, and points a role elsewhere only for a reason it exists for. Every port writes one file per variant; one VS Code extension ships them all. Added 2026-11-29; family layout and the seven variants 2026-11-30. | New variants without code changes; shared parts can't drift apart; one install, picked in the theme picker. |
+| 16 | Every variant also meets six readability rules (muted text, diff, status and links 4.5:1; text 7:1 and syntax 4.5:1 on the current line; text 4.5:1 on the selection; added/deleted and error/warning ΔE 15 apart), and a variant that claims colour-blind safety passes the simulation check. Added 2026-11-30. | WCAG is the core: every surface people read on stays readable, in every variant. |
 
 ## Phase 0: dotfiles
 
-- [ ] Regenerate the dotfiles' stale `Penumbra.tmTheme` (bat and Codex copies) and
+- [x] Regenerate the dotfiles' stale `Penumbra.tmTheme` (bat and Codex copies) and
       `Penumbra.itermcolors` after the latest `scripts/penumbra.py` edits.
-- [ ] Commit the Nord → Penumbra switch, without the VS Code work or the `.gitignore` change.
+- [x] Commit the Nord → Penumbra switch, without the VS Code work or the `.gitignore` change
+      (`2fa8782`).
 
 ## Phase 1: repo, palette and the VS Code theme
 
@@ -59,10 +61,13 @@ Build plan: [docs/plans/phase-1-vscode.md](docs/plans/phase-1-vscode.md).
 
 ## Phase 3: dotfiles switch-over for VS Code
 
-- [ ] Add the extension to `vscode-extensions.txt` and set `workbench.colorTheme`; drop the
+Build plan: [docs/plans/phase-3-dotfiles-vscode.md](docs/plans/phase-3-dotfiles-vscode.md).
+
+- [x] Add the extension to `vscode-extensions.txt` and set `workbench.colorTheme`; drop the
       colour overrides from the dotfiles' VS Code settings.
-- [ ] Point the dotfiles README and CLAUDE.md theme sections at this repo.
-- [ ] `just check` and `just e2e` pass.
+- [x] Point the dotfiles README and CLAUDE.md theme sections at this repo.
+- [ ] `just check` and `just e2e` pass. `just check` passed 2026-11-29; `just e2e` not run yet
+      (no Docker in that session).
 
 ## Later: more ports, one at a time
 

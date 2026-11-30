@@ -1,0 +1,24 @@
+# The default variant. Hex values appear only in [colors]; everything else is in ../family.toml.
+
+name = "Penumbra"
+appearance = "dark"
+
+[colors]
+umbra = "#15151E"
+penumbra = "#1D1D26"
+twilight = "#252530"
+shadowband = "#31313F"
+limb = "#363645"
+antumbra = "#3B3B4F"
+dust = "#616270"
+haze = "#838595"
+earthshine = "#918CB8"
+corona = "#C1C3D0"
+photosphere = "#E3E4EC"
+chromosphere = "#F37574"
+horizon = "#F09C5B"
+gold = "#EACB72"
+aurora = "#8CCB6A"
+diamond = "#62CBD0"
+sky = "#80ACF8"
+prominence = "#E28AD8"

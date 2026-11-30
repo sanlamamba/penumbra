@@ -3,11 +3,9 @@ from pathlib import Path
 from xml.parsers import expat
 
 from penumbra.legend import legend_svg
-from penumbra.palette import parse_palette
+from penumbra.palette import load_palettes
 
-PALETTE = parse_palette(
-    (Path(__file__).parents[1] / "palettes" / "penumbra.toml").read_text(encoding="utf-8")
-)
+PALETTE = load_palettes(Path(__file__).parents[1] / "palettes")["penumbra"]
 
 type Element = tuple[str, dict[str, str]]
 
