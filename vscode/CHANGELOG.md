@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.1 — 2026-11-30
+## 0.3.0 — 2026-11-30
 
 - New extension icon, and the Penumbra logo on the store page.
 - Store page: screenshots of Python, TypeScript and Markdown in Penumbra, and Penumbra's colour
