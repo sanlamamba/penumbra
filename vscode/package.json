@@ -2,7 +2,7 @@
   "name": "penumbra-theme",
   "displayName": "Penumbra Theme",
   "description": "A theme for reading code, where every colour has one meaning, in eight dark and light variants.",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "publisher": "slamamba",
   "license": "MIT",
   "repository": {
