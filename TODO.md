@@ -92,7 +92,10 @@ Raised while building Phase 1; colours stay as they are until the author decides
       `editor.rangeHighlightBackground` "must not be opaque so as not to hide underlying
       decorations". The theme sets both to an opaque `ui.line_highlight`. Option: an alpha, e.g.
       `ui.selection@66`.
-- [ ] `just mutate` leaves 3 mutants alive that no real input can kill: `<` → `<=` in the
-      contrast and ΔE checks (`legibility.py`) and in the sRGB cutoff (`colour.py`); hex colours
-      never hit exactly 9:1, ΔE 10 or a channel of 0.04045. Option: `# pragma: no mutate` on those
-      three lines (a suppression, so the author decides).
+- [ ] `just mutate` on `palette`, `legibility` and `colour` leaves 15 mutants alive that no real
+      input can kill (checked 2026-11-30): `<` → `<=` at a threshold (5: hex colours never land
+      exactly on 9:1, ΔE 10 or an sRGB cutoff), `encoding="utf-8"` → `"UTF-8"`/`None` (4),
+      `zip(strict=…)` variants (3: the rows always have three entries), the `colour_blind_safe`
+      default → `None`/omitted (2: both falsy), `hex[5:7]` → `hex[5:8]` (1: hex values are seven
+      characters). Option: `# pragma: no mutate` on those lines (a suppression, so the author
+      decides).

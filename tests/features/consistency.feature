@@ -16,15 +16,17 @@ Feature: Consistency
     When the palette is checked
     Then it is refused with "appearance must be 'dark' or 'light', got 'dim'"
 
-  Scenario: A variant missing one of the family's colours is refused
+  Scenario: A variant missing family colours is refused, all named
     Given the variant has no colour "umbra"
+    And the variant has no colour "dust"
     When the palette is checked
-    Then it is refused with "missing colours: umbra"
+    Then it is refused with "missing colours: dust, umbra"
 
-  Scenario: A variant colour the family doesn't name is refused
+  Scenario: Variant colours the family doesn't name are refused, all named
     Given the variant adds colour "nova" as "#FFFFFF"
+    And the variant adds colour "comet" as "#EEEEEE"
     When the palette is checked
-    Then it is refused with "unknown colours: nova"
+    Then it is refused with "unknown colours: comet, nova"
 
   Scenario: A colour that is not #RRGGBB is refused
     Given colour "penumbra" is "#1D1D2"

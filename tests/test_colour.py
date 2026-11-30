@@ -37,3 +37,15 @@ def test_simulates_pure_red_under_protanopia() -> None:
     seen = simulate("#FF0000", "protanopia")
 
     assert seen == "#6D5F00"
+
+
+def test_a_near_black_grey_looks_the_same_under_deuteranopia() -> None:
+    seen = simulate("#0A0A0A", "deuteranopia")
+
+    assert seen == "#0A0A0A"
+
+
+def test_clamps_a_simulated_channel_above_full_brightness() -> None:
+    seen = simulate("#FF0000", "tritanopia")
+
+    assert seen == "#FF000F"

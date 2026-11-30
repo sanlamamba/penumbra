@@ -64,8 +64,8 @@ filterwarnings = ["error"]
 source_paths = ["src/"]
 pytest_add_cli_args_test_selection = ["tests/"]
 mutate_only_covered_lines = true
-# The tests read the real palette files.
-also_copy = ["palettes/"]
+# The tests read the real palette files and check the committed outputs against them.
+also_copy = ["palettes/", "LICENSE", "vscode/", "assets/"]
 
 [tool.coverage.run]
 branch = true
