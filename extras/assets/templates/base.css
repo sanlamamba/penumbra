@@ -1,0 +1,49 @@
+/* Shared by the screenshots and cards. Colours arrive as CSS variables from colours.py. */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); }
+body {
+  width: var(--w); height: var(--h); overflow: hidden;
+  font: 400 var(--ui-size)/1.4 var(--font-ui);
+  color: var(--muted);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+.ci { font: normal normal normal 16px/1 codicon; display: inline-block; text-decoration: none; text-rendering: auto; text-align: center; -webkit-font-smoothing: antialiased; user-select: none; }
+.lights i { width: 12px; height: 12px; border-radius: 50%; }
+.lights i:nth-child(1) { background: var(--tl-1); } .lights i:nth-child(2) { background: var(--tl-2); } .lights i:nth-child(3) { background: var(--tl-3); }
+.fi { width: 16px; height: 16px; flex: none; display: inline-block; background: center / contain no-repeat; }
+
+/* syntax */
+.tk-kw   { color: var(--keyword); font-style: var(--keyword-style); }
+.tk-fn   { color: var(--function); }
+.tk-str  { color: var(--string); }
+.tk-num  { color: var(--number); }
+.tk-type { color: var(--type); }
+.tk-var  { color: var(--variable); }
+.tk-op   { color: var(--operator); }
+.tk-com  { color: var(--comment); font-style: var(--comment-style); }
+
+/* markdown source */
+.md-heading { color: var(--md-heading); font-weight: 500; }
+.md-bold    { color: var(--md-bold); font-weight: 500; }
+.md-italic  { color: var(--md-italic); font-style: italic; }
+.md-code    { color: var(--md-code); }
+.md-link    { color: var(--md-link-text); }
+.md-url     { color: var(--md-link-url); text-decoration: underline; text-underline-offset: 2px; }
+.md-punct   { color: var(--text); }
+.md-list    { color: var(--md-list-marker); }
+.md-task    { color: var(--md-list-marker); }
+.md-quote   { color: var(--md-quote); font-style: var(--comment-style); }
+.md-fence, .md-fence-lang { color: var(--md-fence); }
+.md-pipe    { color: var(--md-table-pipe); }
+.md-rule    { color: var(--md-rule); }
+
+/* ANSI */
+.a-black { color: var(--ansi-black); } .a-red { color: var(--ansi-red); } .a-green { color: var(--ansi-green); }
+.a-yellow { color: var(--ansi-yellow); } .a-blue { color: var(--ansi-blue); } .a-magenta { color: var(--ansi-magenta); }
+.a-cyan { color: var(--ansi-cyan); } .a-white { color: var(--ansi-white); }
+.a-bright_black { color: var(--ansi-bright_black); } .a-bright_red { color: var(--ansi-bright_red); }
+.a-bright_green { color: var(--ansi-bright_green); } .a-bright_yellow { color: var(--ansi-bright_yellow); }
+.a-bright_blue { color: var(--ansi-bright_blue); } .a-bright_magenta { color: var(--ansi-bright_magenta); }
+.a-bright_cyan { color: var(--ansi-bright_cyan); } .a-bright_white { color: var(--ansi-bright_white); }
+.a-cursor { display: inline-block; width: .62em; height: 1.2em; vertical-align: -.25em; background: var(--cursor); }

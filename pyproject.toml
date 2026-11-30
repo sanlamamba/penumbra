@@ -62,10 +62,11 @@ filterwarnings = ["error"]
 
 [tool.mutmut]
 source_paths = ["src/"]
-pytest_add_cli_args_test_selection = ["tests/"]
+# tests/repo/ checks the committed files, not the code, so it can't catch a mutant.
+pytest_add_cli_args_test_selection = ["tests/", "--ignore=tests/repo"]
 mutate_only_covered_lines = true
-# The tests read the real palette files and check the committed outputs against them.
-also_copy = ["palettes/", "LICENSE", "vscode/", "assets/"]
+# The behaviour tests read the real palette files: they are the spec.
+also_copy = ["palettes/"]
 
 [tool.coverage.run]
 branch = true

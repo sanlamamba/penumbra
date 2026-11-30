@@ -1,5 +1,7 @@
 # Phase 4 plan: eight theme variants
 
+> **Done** 2026-11-30: released as `vscode-v0.2.0`. Kept as the record of how Phase 4 was built.
+
 Ship Penumbra as a family of eight variants, each meeting stronger readability rules, in the VS
 Code extension's 0.2.0 release. The colours are settled: they are the drafts in
 [docs/design/variants.md](../design/variants.md), adopted unchanged by the author on 2026-11-29.

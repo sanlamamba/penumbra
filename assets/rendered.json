@@ -1,0 +1,13 @@
+{
+  "assets/variants/penumbra-blush.png": "9f3c64a75d8194e2b967817c7be31d1ec80cb394aa9acfa38ec0010f3097b47a",
+  "assets/variants/penumbra-clear.png": "86fa64352444a776981fc5ccc90c401f3aee5e745d6d1d8b8a95d732acb5e5ab",
+  "assets/variants/penumbra-dusk.png": "a6cc5ab223b3dcce63974bd091d029f3f21a74d877b8c35dd7dd56d4e2e10e05",
+  "assets/variants/penumbra-light.png": "d3b188a5745b9fbc9d03bd1c4848642ef04c6802100c67cecb57be2c6c2015a0",
+  "assets/variants/penumbra-midnight.png": "e60d62b53107aa25f7415288f1e87e87a9071f56c070c977787cb9e2786593c7",
+  "assets/variants/penumbra-paper.png": "06b496c82b96c56da29f87efb2cea9c0667fbf40c60c109bb41a278e518ca0d0",
+  "assets/variants/penumbra-rose.png": "a2e83451aa6b99b4c64e27200a5eeb84ba70be70bf3189b886a95dc589b4234b",
+  "assets/variants/penumbra.png": "10a6cde28912b6c11e2c412f5a2b3976a6bf9ea4d3a2f6cc090c9c5d1d2b2281",
+  "assets/vscode-markdown.png": "5abd1d88aba88499d7354d7e4b6391d3b4d6d96255e751c35c87e652d27a32f8",
+  "assets/vscode-python.png": "f7274338db4eba99a721c8dfe880f38ca901e27000cf77643ce329a92833e3b7",
+  "assets/vscode-typescript.png": "db8d580a21ff599f33e79839e6d005c1b698deae0c927c34056f6c3c041af210"
+}

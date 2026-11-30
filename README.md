@@ -20,7 +20,9 @@ Named for the soft light at an eclipse's edge.
 
 ## Variants
 
-<img src="assets/legend/penumbra.svg" alt="Penumbra: a highlighted code sample with each syntax colour labelled" width="49%"> <img src="assets/legend/penumbra-light.svg" alt="Penumbra Light: the same code sample on a light background" width="49%">
+![Penumbra: a highlighted code sample, what each colour means and the whole palette](assets/variants/penumbra.png)
+
+![Penumbra Light: the same code sample, colours and palette on a light background](assets/variants/penumbra-light.png)
 
 Eight variants: **Penumbra** (the default), **Midnight**, **Clear** (colour-blind safe), **Dusk** and
 **Rose** are dark; **Light**, **Blush** and **Paper** are light.

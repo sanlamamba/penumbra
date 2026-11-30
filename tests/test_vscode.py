@@ -124,3 +124,9 @@ def test_italicises_semantic_keywords() -> None:
     theme = color_theme(parse_palette(PALETTE_TEXT, FAMILY_TEXT))
 
     assert theme["semanticTokenColors"]["keyword"] == {"foreground": "#E28AD8", "italic": True}
+
+
+def test_keeps_a_rule_s_own_font_style() -> None:
+    theme = color_theme(parse_palette(PALETTE_TEXT, FAMILY_TEXT))
+
+    assert rule_for(theme, "markup.bold")["settings"]["fontStyle"] == "bold"

@@ -1,23 +1,22 @@
 # Assets
 
-The images the author makes by hand, with a designer. Tick items as they land.
+The images the theme's pages show. The logo and icon are hand-made, with a designer; the
+screenshots are rendered from the palettes by `just assets`. Tick items as they land.
 
 ## Logo and icon
 
 - [x] Logo: `assets/logo.svg`, at the top of the main README. The rest of the brand set
       (lockups, mark, icons 16–1024 px, favicons) is in `assets/brand/`.
-- [x] VS Code extension icon: a square PNG, at least 128×128 (256×256 today), used by the
-      Marketplace and Open VSX. It replaces the generated `vscode/icon.png`: remove
-      `src/penumbra/icon.py`, its entry in `generate.py` and its tests, mark the icon as hand-made
-      in decision 4 of [TODO.md](TODO.md) and in [docs/architecture.md](docs/architecture.md),
-      then release a VS Code patch so the stores show it.
+- [x] VS Code extension icon: `vscode/icon.png`, 256×256, used by the Marketplace and Open VSX
+      (ships in `vscode-v0.2.1`).
 
 ## Screenshots
 
-- [ ] VS Code: replace the 1280×800 placeholders in `assets/` (`vscode-python.png`,
-      `vscode-typescript.png`, `vscode-markdown.png`) with real screenshots, then link them from
-      `vscode/README.md` too (not before: that README is the Marketplace page) and release a VS
-      Code patch.
+- [x] VS Code: real screenshots in `assets/` (`vscode-python.png`, `vscode-typescript.png`,
+      `vscode-markdown.png`), rendered from the palettes by `just assets`
+      ([extras/assets](extras/assets/README.md)); the main README shows the Python one, the store
+      page all three.
+- [ ] Release `vscode-v0.2.1`, so the stores show the icon, the logo and the screenshots.
 - [ ] GitHub social preview: 1280×640, uploaded in the repo's settings, not committed.
 - [ ] Each new port: `assets/<tool>.png`, taken with the tool itself when the port lands
       ([docs/adding-a-port.md](docs/adding-a-port.md), step 6). Next: iTerm2, bat,

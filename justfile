@@ -23,6 +23,10 @@ test *args:
 generate:
     uv run python -m penumbra.generate
 
+# Render the screenshots and variant cards from palettes/ (needs Chromium: extras/assets/README.md).
+assets *args:
+    uv run --project extras/assets python extras/assets/main.py {{ args }}
+
 # Package the VS Code extension into dist/ (needs Node).
 package:
     mkdir -p dist

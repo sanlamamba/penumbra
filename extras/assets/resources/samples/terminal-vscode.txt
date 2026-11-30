@@ -1,0 +1,9 @@
+{blue|~/code/halo} {magenta|main} {yellow|!1} {green|❯} pytest -q
+{green|........................}                                              {bright_black|[100%]}
+{green|24 passed} in 0.41s
+{blue|~/code/halo} {magenta|main} {yellow|!1} {green|❯} ruff check src
+{green|All checks passed!}
+{blue|~/code/halo} {magenta|main} {yellow|!1} {green|❯} git diff --stat
+ src/halo/retry.py | 4 {green|+++}{red|-}
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+{blue|~/code/halo} {magenta|main} {yellow|!1} {green|❯} {cursor| }

@@ -5,10 +5,7 @@ import json
 import sys
 from pathlib import Path
 
-from penumbra.legend import legend_svg
 from penumbra.palette import load_palettes
-from penumbra.swatch import swatch_png
-from penumbra.variants import variants_page
 from penumbra.vscode import color_theme
 
 
@@ -21,11 +18,6 @@ def outputs(root: Path) -> dict[Path, bytes]:
         ).encode()
         for slug, palette in palettes.items()
     }
-    for slug, palette in palettes.items():
-        for colour in palette.colours:
-            files[Path("assets/palette") / slug / f"{colour}.png"] = swatch_png(palette, colour)
-        files[Path("assets/legend") / f"{slug}.svg"] = legend_svg(palette).encode()
-    files[Path("palettes/README.md")] = variants_page(palettes).encode()
     files[Path("vscode/LICENSE")] = (root / "LICENSE").read_bytes()
     return files
 

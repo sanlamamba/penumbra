@@ -85,7 +85,7 @@ report, [docs/design/variants.md](design/variants.md), has every variant's measu
 
 1. Edit the hex in the variant's `[colors]` (or, in `family.toml`, point a role at another
    colour, which changes every variant).
-2. `just generate`, then `just check`.
+2. `just generate`, `just assets` (screenshots and variant cards), then `just check`.
 3. Release every port whose output changed (see [releasing.md](releasing.md)); a colour change
    usually touches all of them.
 
@@ -93,7 +93,8 @@ report, [docs/design/variants.md](design/variants.md), has every variant's measu
 
 1. Copy a file in `palettes/variants/` to `<slug>.toml`, then change its `name`, `appearance` and
    hex values. Point a role elsewhere only for a reason the variant exists for.
-2. `just generate` writes its VS Code theme, swatches, code legend and section on the variants
-   page; add it to `contributes.themes` in `vscode/package.json`. `just check` must pass.
-3. The main README's Variants section shows at most two legends side by side; the rest are on
-   the variants page. To feature the new one, add or swap in `assets/legend/<slug>.svg` there.
+2. `just generate` writes its VS Code theme; add it to `contributes.themes` in
+   `vscode/package.json`. `just assets variants` renders its card and its section on the variants
+   page. `just check` must pass.
+3. The main README's Variants section shows two cards; the rest are on the variants page. To
+   feature the new one, swap in `assets/variants/<slug>.png` there.

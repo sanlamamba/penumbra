@@ -22,6 +22,9 @@ jobs:
           enable-cache: true
       - run: uv sync --locked
       - run: uvx --from rust-just==1.59.0 just check
+      # Without a browser: checks the screenshots and variant cards against the palettes.
+      - run: uv run --locked pytest
+        working-directory: extras/assets
 
   # Squash-merge makes the PR title the commit message on main.
   title:

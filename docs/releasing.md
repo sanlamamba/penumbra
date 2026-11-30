@@ -19,16 +19,22 @@ Releases are rare, so nothing publishes on push; a release is started by hand.
 
 1. Move the port's "Unreleased" changelog entries under the new version and date.
 2. Bump its version (`vscode/package.json` for VS Code).
-3. `just check`, commit and push to `main`.
-4. On GitHub, run the port's release workflow (Actions → Release VS Code → Run workflow).
+3. If a palette or the screenshots' scenes changed, `just assets` to render the screenshots and
+   variant cards again.
+4. `just check`, commit and push to `main`.
+5. On GitHub, run the port's release workflow (Actions → Release VS Code → Run workflow).
 
 The VS Code workflow (`.github/workflows/release-vscode.yml`):
 
 1. fails if the tag `vscode-v<version>` already exists or the changelog has no section for it;
-2. runs `just check` and packages the `.vsix`;
-3. publishes it to the Marketplace (`vsce`, Trusted Publishing) and Open VSX (`ovsx`, the
+2. runs `just check`, which fails if an image the READMEs show is missing, and the asset tool's
+   tests, which fail if a screenshot or variant card is stale (no browser needed: they compare
+   each image's page with `assets/rendered.json`);
+3. pins the store page's images (`vscode/README.md`, `…/raw/main/…`) to the released commit, so
+   later changes on `main` never reach the published page, and packages the `.vsix`;
+4. publishes it to the Marketplace (`vsce`, Trusted Publishing) and Open VSX (`ovsx`, the
    `OVSX_PAT` secret);
-4. last, creates the tag and the GitHub release with the changelog section and the `.vsix`, so a
+5. last, creates the tag and the GitHub release with the changelog section and the `.vsix`, so a
    failed publish leaves no tag.
 
 ## One-time store setup

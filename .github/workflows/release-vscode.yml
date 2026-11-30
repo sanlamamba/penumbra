@@ -47,6 +47,13 @@ jobs:
 
       - run: uv sync --locked
       - run: uvx --from rust-just==1.59.0 just check
+      # Without a browser: fails if a screenshot or variant card is stale.
+      - run: uv run --locked pytest
+        working-directory: extras/assets
+      # The store page shows these images; pin them to this commit, so later changes on main
+      # don't reach the released page.
+      - name: Pin the store page's images to this commit
+        run: sed -i "s|/penumbra/raw/main/|/penumbra/raw/$GITHUB_SHA/|g" vscode/README.md
       - run: uvx --from rust-just==1.59.0 just package
       - run: uvx --from rust-just==1.59.0 just publish "dist/penumbra-theme-$VERSION.vsix"
         env:

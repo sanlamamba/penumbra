@@ -9,6 +9,12 @@ Eight variants: **Penumbra** (the default), **Midnight**, **Clear** (colour-blin
 |:--|:--|:--|
 | Sky blue is always a function, gold a type, green a string, pink a keyword: in your code, your diffs and the integrated terminal. | In every variant, text is at least 9:1 on the background, every syntax colour 6:1 and comments 5:1 (WCAG 2). | No two syntax colours are closer than 10 in OKLab ΔE, so short tokens never blur together. |
 
+![Penumbra in VS Code, editing Python](https://github.com/sanlamamba/penumbra/raw/main/assets/vscode-python.png)
+
+![Penumbra in VS Code, editing TypeScript with Source Control open](https://github.com/sanlamamba/penumbra/raw/main/assets/vscode-typescript.png)
+
+![Penumbra in VS Code, editing Markdown beside its preview](https://github.com/sanlamamba/penumbra/raw/main/assets/vscode-markdown.png)
+
 ## Install
 
 1. Open the Extensions view (<kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>X</kbd>, or
@@ -23,16 +29,7 @@ Using VSCodium, Cursor or another Open VSX editor? It's on
 
 Penumbra, the default:
 
-| | Colour | Hex | In code | In diffs and the editor |
-|:-:|:--|:--|:--|:--|
-| <img src="https://github.com/sanlamamba/penumbra/raw/main/assets/palette/penumbra/sky.png" width="20" alt=""> | **Sky** | `#80ACF8` | functions | focus, buttons, badges |
-| <img src="https://github.com/sanlamamba/penumbra/raw/main/assets/palette/penumbra/gold.png" width="20" alt=""> | **Gold** | `#EACB72` | types | modified lines, warnings, find matches |
-| <img src="https://github.com/sanlamamba/penumbra/raw/main/assets/palette/penumbra/aurora.png" width="20" alt=""> | **Aurora** | `#8CCB6A` | strings | added lines |
-| <img src="https://github.com/sanlamamba/penumbra/raw/main/assets/palette/penumbra/prominence.png" width="20" alt=""> | **Prominence** | `#E28AD8` | *keywords* | |
-| <img src="https://github.com/sanlamamba/penumbra/raw/main/assets/palette/penumbra/chromosphere.png" width="20" alt=""> | **Chromosphere** | `#F37574` | parameters, properties, keys | deleted lines, errors |
-| <img src="https://github.com/sanlamamba/penumbra/raw/main/assets/palette/penumbra/horizon.png" width="20" alt=""> | **Horizon** | `#F09C5B` | numbers, constants | merge conflicts |
-| <img src="https://github.com/sanlamamba/penumbra/raw/main/assets/palette/penumbra/diamond.png" width="20" alt=""> | **Diamond** | `#62CBD0` | operators, escapes | links |
-| <img src="https://github.com/sanlamamba/penumbra/raw/main/assets/palette/penumbra/earthshine.png" width="20" alt=""> | **Earthshine** | `#918CB8` | *comments* | |
+![Penumbra: a highlighted code sample, what each colour means and the whole palette](https://github.com/sanlamamba/penumbra/raw/main/assets/variants/penumbra.png)
 
 Every variant, with all its colours and hex values, is on
 [GitHub](https://github.com/sanlamamba/penumbra/blob/main/palettes/README.md).
