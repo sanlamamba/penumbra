@@ -15,7 +15,7 @@ Settled on 2026-11-29. Change one only on purpose, and update this list when you
 | 5 | Colours (only place with hex, in each variant), roles (`ui.*`, `syntax.*`, `diff.*`, `status.*`), styles and terminal mappings (in the family); see decision 15 for the files. Ports use roles only. | One meaning per colour, enforced by the tooling. |
 | 6 | The palette loader enforces the contrast, ΔE and ANSI rules. | The theme's promises stay true. |
 | 7 | **Every port has its own version**, tag (`<port>-vX.Y.Z`), changelog and release. The palette itself is not versioned. | Each port grows on its own. |
-| 8 | **The first release is VS Code only.** iTerm2, bat and zsh-syntax-highlighting come next, then the rest, one at a time. | Ship one port well before widening. |
+| 8 | **The first release is VS Code only.** Windows Terminal, Ptyxis, zsh-syntax-highlighting and bat come next; iTerm2 and Terminal.app when the author moves to a Mac; then the rest, one at a time (changed on purpose 2026-11-30; was: iTerm2, bat and zsh-syntax-highlighting next). | Ship one port well before widening. |
 | 9 | VS Code ships as an extension on the Marketplace and Open VSX. | How VS Code users install themes. |
 | 10 | Configs that hold users' own settings (lazygit, lazydocker, Powerlevel10k) ship as snippets, not whole files. | Users paste the colours into their config. |
 | 11 | Python generator with uv; test and lint tools in a `dev` group; build-only tools (Jinja2, once a text template needs it) in a `build` group; no Python ships. | Keep what users download free of build tooling. |
@@ -79,9 +79,13 @@ Build plan: [docs/plans/phase-4-variants.md](docs/plans/phase-4-variants.md).
 Each follows [docs/adding-a-port.md](docs/adding-a-port.md), gets its own 0.1.0 release, then
 replaces its file in the dotfiles, which pin its zip with `fetch_verified`.
 
-- [ ] Next: iTerm2, bat (also Codex), zsh-syntax-highlighting.
-- [ ] Terminals: Windows Terminal, Terminal.app, Ghostty, kitty, WezTerm, Alacritty.
+- [ ] Next: Windows Terminal, Ptyxis, zsh-syntax-highlighting, bat (also Codex).
+- [ ] macOS, when the author moves to a Mac: iTerm2, Terminal.app.
+- [ ] Terminals: Ghostty, kitty, WezTerm, Alacritty.
 - [ ] CLI: delta, Vim, btop, eza, fzf.
+- [ ] Claude Code: one custom theme per variant (`~/.claude/themes/<slug>.json`: `name`, `base`
+      and `overrides` from `ui.*`, `diff.*` and `status.*`; format read from Claude Code 2.1.332,
+      check its docs first). Until then its `dark-ansi` theme takes the terminal's Penumbra colours.
 - [ ] Snippets: lazygit, lazydocker, Powerlevel10k.
 - [ ] Website on GitHub Pages (the design from the explainer page).
 - [ ] Palette exports for designers (JSON, CSS, GIMP), if asked for.
