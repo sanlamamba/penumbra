@@ -6,9 +6,11 @@
 README.md                 screenshot, featured variants' code legends, install steps per tool
 LICENSE
 themes/<tool>/            what people download: generated, committed, never edited by hand
-vscode/                   the VS Code extension; themes/*.json, icon.png and LICENSE are generated
-assets/                   screenshots used by the READMEs; the swatches in palette/<slug>/ and the
-                          code legends in legend/<slug>.svg are generated
+vscode/                   the VS Code extension; themes/*.json and LICENSE are generated, icon.png
+                          is hand-made (ASSETS.md)
+assets/                   hand-made: logo.svg, the brand set in brand/ and the screenshots
+                          (ASSETS.md); generated: the swatches in palette/<slug>/ and the code
+                          legends in legend/<slug>.svg
 
 palettes/family.toml      what every variant shares: colour names, roles, styles, terminal
 palettes/variants/<slug>.toml  one per variant: its name, appearance and hex values
@@ -45,9 +47,8 @@ their tool's name, so `themes/` is flat by tool. Each port is versioned and rele
 - `legibility.py` holds the WCAG contrast, ΔE and colour-blind safety rules, the same for every
   variant; `colour.py` the colour science they use (WCAG 2 contrast ratio, OKLab distance,
   colour-blindness simulation).
-- `vscode.py` builds the VS Code colour theme from a palette's roles; `icon.py` draws the
-  extension icon from the main palette; `swatch.py` draws the colour swatches.
-  `raster.py` holds the antialiased drawing and PNG encoding they share.
+- `vscode.py` builds the VS Code colour theme from a palette's roles; `swatch.py` draws the
+  colour swatches, with `raster.py`'s antialiased drawing and PNG encoding.
 - `legend.py` draws each variant's code legend as SVG, and `variants.py` writes the variants
   page from every palette.
 - `formats/` holds code for formats a text template can't express: the tmTheme and iTerm2 plists

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- New extension icon.
+
 ## 0.2.0 — 2026-11-30
 
 - Seven new variants beside Penumbra: Midnight, Clear (colour-blind safe), Dusk and Rose (dark);

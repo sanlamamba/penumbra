@@ -1,6 +1,5 @@
 import json
 import shutil
-import struct
 from pathlib import Path
 
 import pytest
@@ -10,7 +9,6 @@ from penumbra.palette import load_palettes
 
 REPO_ROOT = Path(__file__).parents[1]
 THEME = Path("vscode/themes/penumbra-color-theme.json")
-ICON = Path("vscode/icon.png")
 LICENSE = Path("vscode/LICENSE")
 SKY_SWATCH = Path("assets/palette/penumbra/sky.png")
 LEGEND = Path("assets/legend/penumbra.svg")
@@ -31,9 +29,7 @@ def project(tmp_path: Path) -> Path:
 def test_lists_every_output_as_stale_before_generating(project: Path) -> None:
     stale = stale_outputs(project)
 
-    assert (
-        set(stale) == set(outputs(project)) >= {LICENSE, ICON, THEME, SKY_SWATCH, LEGEND, VARIANTS}
-    )
+    assert set(stale) == set(outputs(project)) >= {LICENSE, THEME, SKY_SWATCH, LEGEND, VARIANTS}
 
 
 def test_lists_nothing_as_stale_after_generating(project: Path) -> None:
@@ -95,12 +91,6 @@ def test_committed_outputs_are_current() -> None:
     stale = stale_outputs(REPO_ROOT)
 
     assert stale == []
-
-
-def test_icon_is_a_256_by_256_png(project: Path) -> None:
-    icon = outputs(project)[ICON]
-
-    assert (icon[:8], struct.unpack(">II", icon[16:24])) == (b"\x89PNG\r\n\x1a\n", (256, 256))
 
 
 def test_extension_lists_one_theme_per_palette_file() -> None:

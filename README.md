@@ -1,6 +1,6 @@
 <div align="center">
 
-# Penumbra
+<img src="assets/logo.svg" alt="Penumbra" width="720">
 
 **A theme for reading code, in eight dark and light variants.**<br>
 Named for the soft light at an eclipse's edge.
