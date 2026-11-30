@@ -2,7 +2,7 @@
 
 ## 0.2.1 — 2026-11-30
 
-- New extension icon.
+- New extension icon, and the Penumbra logo on the store page.
 
 ## 0.2.0 — 2026-11-30
 

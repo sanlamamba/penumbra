@@ -1,4 +1,4 @@
-# Penumbra
+<p align="center"><img src="https://github.com/sanlamamba/penumbra/raw/main/assets/brand/logo/banner.png" alt="Penumbra" width="720"></p>
 
 **A theme for reading code**, named for the soft light at an eclipse's edge.
 
